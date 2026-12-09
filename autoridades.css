@@ -1,12 +1,8 @@
 .authority-page { padding-bottom: 78px; }
-.authority-hero { position: relative; overflow: hidden; padding: 72px 7% 66px; text-align: center; background: #FFFFFF; }
-.authority-hero > *:not(.authority-snow) { position: relative; z-index: 1; max-width: 1100px; margin-left: auto; margin-right: auto; }
-.authority-hero h1 { color: #12364C; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.15; margin-bottom: 25px; }
-.authority-hero > p:last-of-type { max-width: 1080px; color: #315C75; font-size: 15px; line-height: 1.75; }
-.authority-snow { position: absolute; color: #BDEAF7; opacity: .75; font-size: 24px; }
-.snow-one { top: 24%; right: 6%; font-size: 32px; }
-.snow-two { top: 45%; right: 13%; font-size: 20px; }
-.snow-three { bottom: 15%; left: 39%; font-size: 19px; }
+.authority-hero { position: relative; overflow: hidden; padding: 72px 7% 66px; text-align: center; background: linear-gradient(120deg, #147FA5, #14A8DC); }
+.authority-hero > * { position: relative; z-index: 1; max-width: 1100px; margin-left: auto; margin-right: auto; }
+.authority-hero h1 { color: #FFFFFF; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.15; margin-bottom: 25px; }
+.authority-hero > p:last-of-type { max-width: 1080px; color: #EAF7FC; font-size: 15px; line-height: 1.75; }
 
 .authority-content { width: min(1280px, 90%); margin: 0 auto; display: grid; gap: 28px; }
 .authority-panel { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; padding: 30px 34px; border: 1px solid #E5EDF2; background: #FFFFFF; box-shadow: 0 5px 18px rgba(9, 36, 58, .10); }

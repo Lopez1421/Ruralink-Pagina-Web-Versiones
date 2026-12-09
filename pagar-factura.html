@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta cómo pagar tu factura Ruralink en línea o en los puntos de recaudo de tu municipio.">
+    <title>Pagar factura | Ruralink</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./pagar-factura.css">
+    <script src="./animations.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar" aria-label="Navegación principal">
+            <a href="index.html#inicio" class="brand"><img src="./assets/images/ruralink-logo.png" alt="Ruralink" class="brand-logo"></a>
+            <ul class="nav-menu">
+                <li><a href="index.html#inicio">Inicio</a></li>
+                <li><a href="planes.html">Planes</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="pagar-factura.html" class="payment-button" aria-current="page">Pagar factura ↗</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="billing-page">
+        <section class="billing-hero">
+            <div class="billing-hero-inner">
+                <p class="billing-eyebrow">PAGO SEGURO Y FÁCIL</p>
+                <h1>Paga tu factura Ruralink</h1>
+                <p>Elige un medio de pago en línea o encuentra un punto de recaudo en tu municipio.</p>
+                <a class="billing-hero-link" href="#pagos-en-linea">Ver medios de pago <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="billing-hero-badge" aria-label="Pago confiable">
+                <span class="billing-trust-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4 41 11v11c0 10-6.8 17.8-17 22C13.8 39.8 7 32 7 22V11L24 4Z"/><path d="m16 24 5 5 11-12"/></svg></span>
+                <strong>Pago confiable</strong>
+                <small>Medios oficiales de recaudo</small>
+            </div>
+        </section>
+
+        <section class="billing-dates" aria-labelledby="billing-dates-title">
+            <div class="billing-section-heading">
+                <p class="billing-eyebrow">TEN PRESENTE</p>
+                <h2 id="billing-dates-title">Conoce nuestra línea de facturación</h2>
+                <p>Este es el calendario de facturación publicado por Ruralink.</p>
+            </div>
+            <div class="billing-timeline">
+                <article class="billing-date-card" style="--date-color:#147FB5">
+                    <div class="billing-date-heading"><span class="billing-date-number">01</span><h3>Facturación del servicio</h3></div>
+                    <div class="billing-date-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6h15l9 9v27H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z"/><path d="M29 6v10h9M18 25h15M18 32h15"/></svg></div>
+                    <p class="billing-date-description">Generamos tu factura mensual por el servicio contratado.</p>
+                    <div class="billing-date-footer">▦ <strong>01 de cada mes</strong></div>
+                </article>
+                <article class="billing-date-card" style="--date-color:#0E91A8">
+                    <div class="billing-date-heading"><span class="billing-date-number">02</span><h3>Entrega de factura al usuario</h3></div>
+                    <div class="billing-date-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect class="billing-computer-screen" x="5" y="6" width="38" height="29" rx="3"/><rect class="billing-computer-display" x="10" y="11" width="28" height="19" rx="1"/><path class="billing-computer-stand" d="M24 35v6M16 42h16"/></svg></div>
+                    <p class="billing-date-description">Te enviamos la factura al correo registrado para que conozcas el detalle de tu servicio.</p>
+                    <div class="billing-date-footer">▦ <strong>06 de cada mes</strong></div>
+                </article>
+                <article class="billing-date-card" style="--date-color:#147FB5">
+                    <div class="billing-date-heading"><span class="billing-date-number">03</span><h3>Fecha de vencimiento y corte</h3></div>
+                    <div class="billing-date-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="11" width="32" height="31" rx="4"/><path d="M16 5v12M32 5v12M8 20h32M20 27l9 9M29 27l-9 9"/></svg></div>
+                    <p class="billing-date-description">Fecha límite de pago. Después de este día el servicio podría ser suspendido.</p>
+                    <div class="billing-date-footer">▦ <strong>16 de cada mes</strong></div>
+                </article>
+                <article class="billing-date-card" style="--date-color:#173F91">
+                    <div class="billing-date-heading"><span class="billing-date-number">04</span><h3>Reinstalación por pago pendiente</h3></div>
+                    <div class="billing-date-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 18a28 28 0 0 1 38 0M11 25a19 19 0 0 1 26 0M18 32a9 9 0 0 1 12 0"/><circle cx="24" cy="39" r="2"/></svg></div>
+                    <p class="billing-date-description">Si tu servicio fue suspendido, la reinstalación se realizará después de tu pago.</p>
+                    <div class="billing-date-footer"><span>◷</span><span><strong>De 48 a 72 horas</strong><small>una vez realizado el pago</small></span></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="online-payments" id="pagos-en-linea" aria-labelledby="online-payments-title">
+            <div class="billing-section-heading">
+                <p class="billing-eyebrow">PAGA DESDE DONDE ESTÉS</p>
+                <h2 id="online-payments-title">Pagos en línea</h2>
+                <p>Ten a mano los datos del titular del servicio y revisa el valor antes de confirmar.</p>
+            </div>
+            <div class="online-payment-grid">
+                <article class="online-payment-card">
+                    <div class="payment-logo-wrap"><img src="https://www.achcolombia.com.co/documents/1176249/1187224/logo-PSE_png.png/ba0b6cf8-6fd2-d38f-e6bf-e94878494fac?t=1775748792650" alt="PSE, Pagos Seguros en Línea" loading="lazy"></div>
+                    <h3>Paga con PSE</h3>
+                    <p>Realiza el pago desde tu cuenta bancaria. Ingresa la información solicitada del titular, confirma el valor y sigue las instrucciones de la pasarela.</p>
+                    <a class="billing-button" href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00023960&amp;origen=buscar" target="_blank" rel="noopener noreferrer">Ir al pago PSE <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="online-payment-card">
+                    <div class="payment-logo-wrap"><img src="https://www.wompi.co/assets/downloadble/logos_wompi/Wompi_LogoPrincipal.png" alt="Wompi" loading="lazy"></div>
+                    <h3>Paga con Wompi</h3>
+                    <p>Continúa en la página de pagos de Ruralink y selecciona Wompi. Allí podrás consultar los medios habilitados para completar la transacción.</p>
+                    <a class="billing-button" href="https://checkout.wompi.co/method" target="_blank" rel="noopener noreferrer">Ir a Wompi <span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+            <p class="billing-security-note"><span aria-hidden="true">🔒</span> Verifica que los datos correspondan al titular del servicio antes de realizar el pago.</p>
+        </section>
+
+        <section class="physical-payments" aria-labelledby="physical-payments-title">
+            <div class="billing-section-heading">
+                <p class="billing-eyebrow">TAMBIÉN PUEDES PAGAR EN EFECTIVO</p>
+                <h2 id="physical-payments-title">Otros medios de pago</h2>
+                <p>En estos puntos puedes realizar pagos en efectivo. Para el recaudo nacional también están disponibles PAC Bancolombia y Efecty.</p>
+            </div>
+            <div class="cash-payment-grid">
+                <article class="cash-payment-card"><span class="cash-payment-icon" aria-hidden="true">B</span><div><h3>PAC o corresponsal Bancolombia</h3><p><strong>Convenio:</strong> 76024</p><p><strong>Referencia:</strong> número de documento del titular (cédula, PPT, C.E. o NIT).</p></div></article>
+                <article class="cash-payment-card"><span class="cash-payment-icon" aria-hidden="true">E</span><div><h3>Efecty</h3><p><strong>Convenio:</strong> 23960</p><p><strong>Referencia:</strong> número de documento del titular (cédula, PPT, C.E. o NIT).</p></div></article>
+            </div>
+        </section>
+
+        <section class="collection-points" aria-labelledby="collection-points-title">
+            <div class="billing-section-heading">
+                <p class="billing-eyebrow">CERCA DE TI</p>
+                <h2 id="collection-points-title">Puntos de pago por municipio</h2>
+                <p>Consulta los puntos físicos de recaudo disponibles.</p>
+            </div>
+            <div class="municipality-grid">
+                <article class="municipality-card"><h3>Marinilla</h3><ul><li><strong>Oficina principal Ruralink:</strong> CL 30 #31–40, Centro Comercial La Gran Manzana, piso 2, local 204.</li><li><strong>Prevenservicios:</strong> parque principal de Marinilla.</li><li><strong>Supermercado La Abundancia:</strong> CL 31 #50, barrio La Dalia.</li><li><strong>Cooperativa Coogranada:</strong> CL 29 #30–16.</li><li><strong>Vereda Las Mercedes:</strong> Papelería Las Mercedes, al lado de la panadería.</li><li><strong>Coomunal:</strong> Cooperativa Multiactiva, CL 30 #29–40.</li><li><strong>Tienda y Papelería Color y Magia:</strong> Cr 26 #34–288, B9, apto. 111, Urbanización Las Vegas.</li></ul></article>
+                <article class="municipality-card"><h3>El Santuario</h3><ul><li><strong>Dimonex:</strong> calle 49 #41–16, local Efecty, sector hospital, frente al CIS Comfama Farallones.</li><li><strong>Virtual Móvil:</strong> CL 50 #48–23.</li></ul></article>
+                <article class="municipality-card"><h3>Cocorná</h3><ul><li><strong>San Andresito El Hueco:</strong> calle 20 #22–31, frente a la tienda La Bomba.</li><li><strong>Galery Fashion:</strong> vereda La Piñuela, salida a Santa Cruz, cerca de Bancolombia.</li><li><strong>Cooperativa Pio XII:</strong> parque principal.</li></ul></article>
+                <article class="municipality-card"><h3>San Francisco</h3><ul><li><strong>Cooperativa Pio XII:</strong> parque principal.</li></ul></article>
+                <article class="municipality-card"><h3>San Vicente</h3><ul><li><strong>Papelería y Variedades GameChat:</strong> segundo piso del Depósito América, km 6 vía autopista.</li></ul></article>
+                <article class="municipality-card"><h3>Guarne</h3><ul><li><strong>Centro Comercial El Cacique:</strong> CR 51 #51–07, local 107.</li></ul></article>
+                <article class="municipality-card"><h3>El Carmen de Viboral</h3><ul><li><strong>Virtual Móvil:</strong> CR 31 #29–03, calle peatonal de La Loza.</li><li><strong>Litografía Jorysan:</strong> carrera 30 #34–16.</li></ul></article>
+                <article class="municipality-card"><h3>El Peñol</h3><ul><li><strong>Prevenservicios:</strong> Tv 6 #18–49.</li></ul></article>
+            </div>
+            <p class="billing-updated-note">Los puntos y horarios pueden cambiar. Si necesitas confirmar una dirección, comunícate con nuestro equipo antes de desplazarte.</p>
+        </section>
+
+        <section class="billing-help">
+            <div><p class="billing-eyebrow">¿NECESITAS AYUDA?</p><h2>Estamos para atenderte</h2><p>Comunícate con Ruralink si tienes preguntas sobre tu factura o el registro de un pago.</p></div>
+            <div class="billing-help-links"><a href="tel:+573009146110">Llamar: 300 914 61 10</a><a href="https://wa.me/573117747126" target="_blank" rel="noopener noreferrer">WhatsApp: 311 774 71 26</a><a href="mailto:contacto@ruralink.com.co">contacto@ruralink.com.co</a></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand"><a href="index.html#inicio" class="footer-logo"><img src="./assets/images/ruralink-logo.png" alt="Ruralink"></a><p>Conectamos el campo con el mundo. Llevamos conectividad al Oriente Antioqueño.</p></div>
+            <div class="footer-column"><h3>Explora</h3><a href="index.html#inicio">Inicio</a><a href="planes.html">Planes</a><a href="pagar-factura.html">Pagar factura</a><a href="index.html#contacto">Contacto</a></div>
+            <div class="footer-column"><h3>Atención</h3><a href="index.html#contacto">Canales de atención</a><a href="tel:+573009146110">Llamadas: 300 914 61 10</a><a href="https://wa.me/573117747126" target="_blank" rel="noopener noreferrer">WhatsApp: 311 774 71 26</a><a href="https://wa.me/573103770599" target="_blank" rel="noopener noreferrer">WhatsApp: 310 377 05 99</a><a href="mailto:contacto@ruralink.com.co">contacto@ruralink.com.co</a></div>
+            <div class="footer-column"><h3>Legal</h3><a href="normatividad.html">Normatividad</a><a href="calidad-internet.html">Calidad en el servicio de internet</a><a href="indicadores-servicio.html">Indicadores del servicio</a><a href="autoridades.html">Autoridades</a></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Ruralink. Todos los derechos reservados.</p><p>Oriente Antioqueño, Colombia.</p></div>
+    </footer>
+</body>
+</html>

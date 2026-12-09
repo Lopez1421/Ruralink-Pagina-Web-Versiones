@@ -1,0 +1,97 @@
+.billing-page { background: #F2F9FC; padding-bottom: 80px; }
+.billing-hero { position: relative; overflow: hidden; padding: 82px 7%; color: #FFFFFF; background: linear-gradient(120deg, #0D5977, #168DB2); }
+.billing-hero::after { position: absolute; right: -55px; bottom: -160px; width: 430px; height: 430px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; content: ""; box-shadow: 0 0 0 35px rgba(255,255,255,.04), 0 0 0 75px rgba(255,255,255,.035); }
+.billing-hero-inner { position: relative; z-index: 1; width: min(1200px, 100%); margin: 0 auto; }
+.billing-eyebrow { margin-bottom: 11px; color: #16A7D8; font-size: 12px; font-weight: 800; letter-spacing: 1.7px; }
+.billing-hero .billing-eyebrow { color: #83DDF4; }
+.billing-hero h1 { max-width: 760px; margin-bottom: 14px; color: #FFFFFF; font-size: clamp(38px, 5vw, 58px); line-height: 1.08; }
+.billing-hero-inner > p:not(.billing-eyebrow) { max-width: 660px; color: #E1F4FA; font-size: 18px; line-height: 1.65; }
+.billing-hero-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 25px; padding: 12px 18px; border: 1px solid rgba(255,255,255,.45); border-radius: 30px; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; }
+.billing-hero-link:hover { background: rgba(255,255,255,.12); }
+.billing-hero-badge { position: absolute; z-index: 1; right: max(9%, calc((100% - 1200px)/2)); top: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 168px; height: 168px; border: 1px solid rgba(255,255,255,.34); border-radius: 24px; background: rgba(255,255,255,.12); box-shadow: 0 12px 28px rgba(5,35,54,.12); text-align: center; transform: translateY(-50%); }
+.billing-trust-icon { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 20px; background: #FACC15; }
+.billing-trust-icon svg { width: 38px; height: 38px; fill: #08283F; stroke: #08283F; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.billing-trust-icon svg path:last-child { fill: none; stroke: #FFFFFF; stroke-width: 3.4; }
+.billing-hero-badge strong { color: #FFFFFF; font-size: 15px; }
+.billing-hero-badge small { max-width: 120px; color: #E1F4FA; font-size: 11px; line-height: 1.3; }
+.billing-dates, .online-payments, .physical-payments, .collection-points { width: min(1200px, 86%); margin: 0 auto; padding-top: 76px; }
+.billing-section-heading { max-width: 760px; margin: 0 auto 30px; text-align: center; }
+.billing-section-heading h2, .billing-help h2 { margin-bottom: 10px; color: #0B2F47; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.2; }
+.billing-section-heading > p:last-child { color: #54758A; font-size: 15px; line-height: 1.65; }
+.billing-timeline { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding-bottom: 48px; }
+.billing-timeline::before { position: absolute; right: 10%; bottom: 20px; left: 10%; height: 6px; border-radius: 5px; background: linear-gradient(90deg, #147FB5 0%, #0E91A8 35%, #147FB5 68%, #173F91 100%); content: ""; }
+.billing-date-card { position: relative; z-index: 1; display: flex; overflow: visible; flex-direction: column; min-height: 390px; border: 1px solid #D6EAF2; border-top: 3px solid var(--date-color); border-radius: 15px; background: #FFFFFF; box-shadow: 0 7px 20px rgba(8,40,63,.09); }
+.billing-date-card::before { position: absolute; z-index: 2; bottom: -44px; left: 50%; width: 28px; height: 28px; border: 6px solid #FFFFFF; border-radius: 50%; background: var(--date-color); box-shadow: 0 2px 9px rgba(8,40,63,.25); content: ""; transform: translateX(-50%); }
+.billing-date-card::after { position: absolute; bottom: -18px; left: calc(50% - 2px); width: 4px; height: 22px; background: var(--date-color); content: ""; }
+.billing-date-heading { display: flex; align-items: flex-start; gap: 11px; min-height: 79px; padding: 20px 17px 8px; }
+.billing-date-number { display: grid; flex: 0 0 38px; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--date-color); color: #FFFFFF; font-size: 17px; font-weight: 800; }
+.billing-date-card h3 { padding-top: 4px; color: #12364C; font-size: 15px; line-height: 1.35; }
+.billing-date-icon { display: grid; place-items: center; width: 94px; height: 94px; margin: 8px auto 13px; border-radius: 50%; background: #EAF5FC; }
+.billing-date-icon svg { width: 50px; height: 50px; fill: none; stroke: var(--date-color); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.billing-date-icon .billing-computer-screen { fill: var(--date-color); stroke: var(--date-color); stroke-width: 2; }
+.billing-date-icon .billing-computer-display { fill: #EAF5FC; stroke: none; }
+.billing-date-icon .billing-computer-stand { fill: none; stroke: var(--date-color); stroke-width: 4; }
+.billing-date-description { flex: 1; padding: 0 18px 18px; color: #315C75; font-size: 13px; line-height: 1.65; text-align: center; }
+.billing-date-footer { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 49px; padding: 8px 12px; border-radius: 0 0 13px 13px; background: var(--date-color); color: #FFFFFF; font-size: 14px; text-align: center; }
+.billing-date-footer strong { font-size: 14px; }
+.billing-date-footer small { display: block; margin-top: 2px; font-size: 10px; }
+.billing-note { margin-top: 18px; padding: 16px 19px; border-left: 4px solid #14A8DC; border-radius: 0 9px 9px 0; background: #E5F5FA; color: #315C75; font-size: 14px; line-height: 1.65; }
+.online-payments { padding-bottom: 72px; }
+.online-payment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.online-payment-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 330px; padding: 28px; border: 1px solid #D5EAF2; border-radius: 16px; background: #FFFFFF; box-shadow: 0 9px 26px rgba(8,40,63,.06); transition: transform .2s, box-shadow .2s; }
+.online-payment-card:hover { transform: translateY(-3px); box-shadow: 0 13px 30px rgba(8,40,63,.1); }
+.payment-logo-wrap { display: flex; align-items: center; justify-content: flex-start; width: 100%; height: 74px; margin-bottom: 18px; }
+.payment-logo-wrap img { display: block; max-width: 180px; max-height: 64px; object-fit: contain; }
+.online-payment-card h3 { margin-bottom: 10px; color: #12364C; font-size: 21px; }
+.online-payment-card > p { margin-bottom: 24px; color: #54758A; font-size: 14px; line-height: 1.7; }
+.billing-button { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; padding: 12px 18px; border-radius: 8px; background: #14A8DC; color: #FFFFFF; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s; }
+.billing-button:hover { background: #0C83B5; transform: translateY(-1px); }
+.billing-security-note { margin-top: 20px; color: #54758A; font-size: 13px; text-align: center; }
+.billing-security-note span { margin-right: 5px; }
+.physical-payments { padding-top: 0; }
+.cash-payment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.cash-payment-card { display: flex; align-items: flex-start; gap: 16px; padding: 22px; border: 1px solid #D5EAF2; border-radius: 13px; background: #FFFFFF; }
+.cash-payment-icon { display: grid; flex: 0 0 42px; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #E6F6FB; color: #087FA5; font-size: 19px; font-weight: 800; }
+.cash-payment-card h3 { margin: 2px 0 9px; color: #12364C; font-size: 17px; }
+.cash-payment-card p { margin-top: 5px; color: #54758A; font-size: 13px; line-height: 1.6; }
+.municipality-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.municipality-card { padding: 22px 24px; border: 1px solid #D5EAF2; border-radius: 13px; background: #FFFFFF; box-shadow: 0 6px 17px rgba(8,40,63,.035); }
+.municipality-card h3 { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; color: #12364C; font-size: 18px; }
+.municipality-card h3::before { width: 8px; height: 8px; border-radius: 50%; background: #14A8DC; content: ""; }
+.municipality-card ul { display: grid; gap: 9px; padding-left: 17px; color: #54758A; font-size: 13px; line-height: 1.55; }
+.municipality-card li::marker { color: #14A8DC; }
+.municipality-card strong { color: #315C75; }
+.billing-updated-note { margin-top: 18px; color: #6B8798; font-size: 12px; line-height: 1.6; text-align: center; }
+.billing-help { display: flex; align-items: center; justify-content: space-between; gap: 35px; width: min(1200px, 86%); margin: 72px auto 0; padding: 30px 34px; border: 1px solid #D5EAF2; border-radius: 16px; background: linear-gradient(115deg, #FFFFFF, #E8F7FC); }
+.billing-help h2 { margin-bottom: 8px; font-size: 27px; }
+.billing-help > div:first-child > p:last-child { max-width: 590px; color: #54758A; font-size: 14px; line-height: 1.6; }
+.billing-help-links { display: grid; flex: 0 0 auto; gap: 10px; }
+.billing-help-links a { color: #087FA5; font-size: 14px; font-weight: 700; text-decoration: none; }
+.billing-help-links a:hover { color: #0C83B5; text-decoration: underline; }
+
+@media (max-width: 800px) {
+    .billing-hero { padding: 66px 6%; }
+    .billing-hero { padding-bottom: 130px; }
+    .billing-hero-badge { top: auto; right: 6%; bottom: 20px; width: 136px; height: 136px; transform: none; }
+    .billing-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 0; }
+    .billing-timeline::before, .billing-date-card::before, .billing-date-card::after { display: none; }
+    .billing-date-card { min-height: 355px; }
+    .billing-date-card { min-height: 95px; }
+    .billing-dates, .online-payments, .physical-payments, .collection-points, .billing-help { width: 90%; }
+}
+
+@media (max-width: 560px) {
+    .billing-hero { padding: 58px 6% 64px; }
+    .billing-hero h1 { max-width: 370px; font-size: 39px; }
+    .billing-hero-inner > p:not(.billing-eyebrow) { max-width: 340px; font-size: 16px; }
+    .billing-hero-badge { position: relative; top: auto; right: auto; width: 136px; height: 136px; margin: 24px 0 0; transform: none; }
+    .billing-trust-icon { width: 48px; height: 48px; border-radius: 15px; }
+    .billing-trust-icon svg { width: 30px; height: 30px; }
+    .billing-dates, .online-payments, .physical-payments, .collection-points { padding-top: 56px; }
+    .online-payment-grid, .cash-payment-grid, .municipality-grid { grid-template-columns: 1fr; }
+    .billing-timeline { grid-template-columns: 1fr; }
+    .billing-date-card { min-height: 325px; }
+    .online-payment-card { min-height: 0; padding: 23px; }
+    .physical-payments { padding-top: 0; }
+    .billing-help { align-items: flex-start; flex-direction: column; margin-top: 52px; padding: 25px 22px; }
+}

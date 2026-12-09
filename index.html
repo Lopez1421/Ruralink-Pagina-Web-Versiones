@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="./styles.css">
     <script src="./script.js" defer></script>
+    <script src="./animations.js" defer></script>
 </head>
 
 <body>
@@ -22,13 +23,13 @@
 
         <nav class="navbar">
 
-            <a href="#inicio" class="brand">RURALINK</a>
+            <a href="#inicio" class="brand"><img src="./assets/images/ruralink-logo.png" alt="Ruralink" class="brand-logo"></a>
 
             <ul class="nav-menu">
                 <li><a href="#nosotros">Nosotros</a></li>
                 <li><a href="planes.html">Planes</a></li>
                 <li>
-                    <a href="#" class="payment-button">
+                    <a href="pagar-factura.html" class="payment-button">
                         Pagar factura ↗
                     </a>
                 </li>
@@ -108,7 +109,7 @@
                             </svg>
                         </div>
 
-                        <h3>30.000+</h3>
+                        <h3 data-counter="30000" data-counter-suffix="+">30.000+</h3>
                         <p>Usuarios conectados</p>
 
                     </div>
@@ -123,7 +124,7 @@
                             </svg>
                         </div>
 
-                        <h3>11+</h3>
+                        <h3 data-counter="11" data-counter-suffix="+">11+</h3>
                         <p>Municipios</p>
 
                     </div>
@@ -140,7 +141,7 @@
                             </svg>
                         </div>
 
-                        <h3>340+</h3>
+                        <h3 data-counter="340" data-counter-suffix="+">340+</h3>
                         <p>Veredas conectadas</p>
 
                     </div>
@@ -156,7 +157,7 @@
                             </svg>
                         </div>
 
-                        <h3>11</h3>
+                        <h3 data-counter="11" data-counter-suffix="">11</h3>
                         <p>Años conectando la región</p>
 
                     </div>
@@ -335,6 +336,20 @@
             </div>
         </section>
 
+        <section class="speedtest-section" aria-labelledby="speedtest-title">
+            <div class="speedtest-layout">
+                <div class="speedtest-image-card" aria-label="Espacio reservado para una imagen">
+                    <!-- Agrega aquí la imagen que quieras mostrar. -->
+                </div>
+                <div class="speedtest-content">
+                    <p class="speedtest-eyebrow">COMPRUEBA TU CONEXIÓN</p>
+                    <h2 id="speedtest-title">Consulta tu velocidad</h2>
+                    <p>Mide la velocidad de descarga y subida de tu conexión a internet con Speedtest de Ookla.</p>
+                    <a class="speedtest-button" href="https://www.speedtest.net/es" target="_blank" rel="noopener noreferrer">Iniciar medición ↗</a>
+                </div>
+            </div>
+        </section>
+
         <section class="contact-section" id="contacto">
 
             <div class="contact-container">
@@ -451,9 +466,7 @@
 
             <div class="footer-brand">
 
-                <a href="#inicio" class="footer-logo">
-                    RURALINK
-                </a>
+                <a href="#inicio" class="footer-logo"><img src="./assets/images/ruralink-logo.png" alt="Ruralink"></a>
 
                 <p>
                     Conectamos el campo con el mundo.
@@ -471,6 +484,7 @@
                 <a href="#nosotros">Nosotros</a>
                 <a href="#servicios">Servicios</a>
                 <a href="planes.html">Planes</a>
+                <a href="pagar-factura.html">Pagar factura</a>
 
             </div>
 
