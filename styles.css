@@ -1,0 +1,1056 @@
+
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+:root {
+    --brand-cyan: #14A8DC;
+    --brand-cyan-light: #55C5E5;
+    --blue-deep: #061827;
+    --blue-navy: #08283F;
+    --blue-mid: #104466;
+    --blue-sky: #147FB5;
+    --blue-text: #12364C;
+    --blue-muted: #54758A;
+    --blue-pale: #EAF7FC;
+    --blue-border: #D5EAF2;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #12364C;
+    background: #FFFFFF;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =================================
+   1. BARRA DE NAVEGACIÓN
+================================= */
+
+.main-header {
+    width: 100%;
+    height: 85px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCEBF2;
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+    position: relative;
+    z-index: 100;
+}
+
+.navbar {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    color: #08283F;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-menu a {
+    color: #12364C;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #14A8DC;
+}
+
+.nav-menu .payment-button {
+    background: #14A8DC;
+    color: #FFFFFF;
+    padding: 13px 20px;
+    border-radius: 7px;
+}
+
+.nav-menu .payment-button:hover {
+    background: #0C83B5;
+    color: #FFFFFF;
+}
+
+
+/* =================================
+   2. BLOQUE DE PRESENTACIÓN
+================================= */
+
+.hero {
+    width: 100%;
+    min-height: 650px;
+    background: #08283F;
+    display: flex;
+    align-items: center;
+    padding: 70px 7%;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero-subtitle {
+    color: #55C5E5;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero-text h1 {
+    color: #FFFFFF;
+    font-size: 58px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: #DCEFF5;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 550px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 450px;
+    background: #104466;
+    border-radius: 15px;
+}
+
+
+/* =================================
+   3. BLOQUE CONECTAMOS EL ORIENTE
+================================= */
+
+.coverage-section {
+    background: #FFFFFF;
+    padding: 65px 7% 55px;
+}
+
+.coverage-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.coverage-heading {
+    margin-bottom: 45px;
+}
+
+.coverage-heading h2 {
+    color: #08283F;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.coverage-heading p {
+    color: #54758A;
+    font-size: 16px;
+}
+
+
+/* ESTADÍSTICAS */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 40px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 10px 15px;
+    border-right: 1px solid #DCEFF5;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-icon {
+    width: 100%;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.stat-icon svg {
+    display: block;
+    width: 55px;
+    height: 55px;
+    max-width: 55px;
+    max-height: 55px;
+    flex: 0 0 55px;
+    fill: none;
+    stroke: #147FB5;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.stat-item h3 {
+    font-size: 42px;
+    color: #122E42;
+    margin-bottom: 8px;
+}
+
+.stat-item p {
+    font-size: 16px;
+    color: #122E42;
+    margin: 0;
+}
+
+
+/* MUNICIPIOS */
+
+.municipalities {
+    background: #EFF8FB;
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-top: 25px;
+}
+
+.municipalities h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #08283F;
+    margin-bottom: 12px;
+}
+
+.municipalities-description {
+    color: #54758A;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.municipality-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.municipality {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    color: #12364C;
+    border-radius: 30px;
+    padding: 9px 13px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.municipality::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: #14A8DC;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+
+/* =================================
+   4. BLOQUE DE SERVICIOS
+================================= */
+
+.services-section {
+    background: #08283F;
+    padding: 75px 7%;
+}
+
+.services-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.services-heading {
+    margin-bottom: 30px;
+}
+
+.services-heading h2 {
+    color: #FFFFFF;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.services-heading p {
+    color: #DCEFF5;
+    font-size: 16px;
+}
+
+
+/* DISTRIBUCIÓN DE TARJETAS */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+
+/* TARJETA COMPLETA */
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+
+    background: #104466;
+    border-radius: 13px;
+
+    text-decoration: none;
+
+    transition: background 0.25s, transform 0.25s;
+}
+
+.service-card:hover {
+    background: #176184;
+    transform: translateY(-4px);
+}
+
+
+/* CONTENIDO DE LA TARJETA */
+
+.service-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px 20px 20px;
+    min-height: 175px;
+}
+
+.service-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 15px;
+}
+
+.service-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: #55C5E5;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.service-card h3 {
+    color: #FFFFFF;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #DCEFF5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.service-card span {
+    color: #55C5E5;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: auto;
+}
+
+
+/* ESPACIO PARA FOTOGRAFÍAS */
+
+.service-image {
+    width: 100%;
+    height: 210px;
+    background-color: #1A5878;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* Fondos provisionales hasta agregar las imágenes */
+
+.internet-image {
+    background: linear-gradient(
+        135deg,
+        #1A5878,
+        #2789AC
+    );
+}
+
+.television-image {
+    background: linear-gradient(
+        135deg,
+        #174D70,
+        #2789AC
+    );
+}
+
+.radio-image {
+    background: linear-gradient(
+        135deg,
+        #1A5878,
+        #247493
+    );
+}
+
+
+/* =================================
+   5. BLOQUE DE CONTACTO
+================================= */
+
+.contact-section {
+    background: #EFF8FB;
+    padding: 85px 7%;
+}
+
+.contact-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.contact-heading {
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.contact-subtitle {
+    color: #14A8DC;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.contact-heading h2 {
+    color: #08283F;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.contact-heading > p:last-child {
+    color: #54758A;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* TARJETAS DE CONTACTO */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.contact-card {
+    background: #FFFFFF;
+    border: 1px solid #DCEBF2;
+    border-radius: 12px;
+    padding: 28px 24px;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(9, 36, 58, 0.08);
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 20px;
+}
+
+.contact-icon svg {
+    width: 38px;
+    height: 38px;
+    fill: none;
+    stroke: #14A8DC;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.contact-card h3 {
+    color: #08283F;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    color: #54758A;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.contact-link {
+    color: #0E91C4;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.contact-link:hover {
+    color: #087FA5;
+}
+
+
+/* =================================
+   6. PIE DE PÁGINA
+================================= */
+
+.main-footer {
+    background: #061827;
+    color: #FFFFFF;
+    padding: 65px 7% 0;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 45px;
+
+    padding-bottom: 50px;
+}
+
+
+/* IDENTIDAD */
+
+.footer-logo {
+    display: inline-block;
+    color: #55C5E5;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.footer-brand p {
+    color: #BBDCE7;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 300px;
+}
+
+
+/* COLUMNAS */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.footer-column h3 {
+    color: #FFFFFF;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    color: #BBDCE7;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-column a:hover {
+    color: #55C5E5;
+}
+
+
+/* FRANJA FINAL */
+
+.footer-bottom {
+    max-width: 1400px;
+    margin: auto;
+    border-top: 1px solid #214A63;
+    padding: 22px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #91B9CA;
+    font-size: 13px;
+}
+
+/* =================================
+   PÁGINA DE PLANES
+================================= */
+
+.plans-hero {
+    background: #08283F;
+    padding: 55px 7% 70px;
+}
+
+.plans-hero-content {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.back-link {
+    display: inline-block;
+    color: #BBDCE7;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 38px;
+}
+
+.back-link:hover { color: #55C5E5; }
+
+.plans-hero h1 {
+    max-width: 750px;
+    color: #FFFFFF;
+    font-size: 52px;
+    line-height: 1.12;
+    margin-bottom: 18px;
+}
+
+.plans-hero-content > p:last-child {
+    max-width: 650px;
+    color: #DCEFF5;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.plans-section { padding: 65px 7% 80px; }
+.plans-container { max-width: 1400px; margin: auto; }
+.plans-heading { margin-bottom: 25px; }
+.plans-heading h2 { color: #08283F; font-size: 34px; margin-bottom: 10px; }
+.plans-heading p, .plans-note { color: #54758A; line-height: 1.7; }
+.plans-heading .plans-tax-note { margin-top: 15px; padding: 14px 17px; border-left: 4px solid #14A8DC; background: #EFF8FB; color: #12364C; font-size: 14px; }
+
+.plans-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 28px 0;
+}
+
+.filter-btn {
+    border: 1px solid #D5EAF2;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #12364C;
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: #14A8DC;
+    border-color: #14A8DC;
+    color: #FFFFFF;
+}
+
+.filter-btn:focus-visible, .btn:focus-visible, .nav-menu a:focus-visible {
+    outline: 3px solid #55C5E5;
+    outline-offset: 3px;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.plan-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px;
+    border: 1px solid #DCEBF2;
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 25px rgba(9, 36, 58, .05);
+    border-top: 4px solid #14A8DC;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.plan-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(9, 36, 58, .11); }
+.plan-card.plan-tv { border-top-color: #3C76B4; }
+.plan-card.plan-radio { border-top-color: #14A8DC; }
+.plan-labels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 17px; }
+.plan-category, .plan-zone { display: inline-flex; align-items: center; border-radius: 30px; padding: 6px 10px; font-size: 11px; line-height: 1; font-weight: 700; letter-spacing: .3px; }
+.plan-category { background: #E3F6FC; color: #0C83B5; }
+.plan-tv .plan-category { background: #EAF3FB; color: #356CA8; }
+.plan-radio .plan-category { background: #EAF4F8; color: #176B91; }
+.plan-zone { gap: 6px; background: #EFF8FB; color: #12364C; }
+.plan-zone::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.plan-zone.rural { color: #1A6D91; background: #E4F4F9; }
+.plan-zone.urban { color: #126B9A; background: #E5F2FA; }
+
+.plan-card h3 { color: #08283F; font-size: 18px; margin-bottom: 16px; }
+.plan-speed { color: #147FB5; font-size: 34px; font-weight: 800; }
+.plan-card > p:not(.plan-speed):not(.plan-price) { color: #54758A; font-size: 14px; margin: 5px 0 18px; }
+.plan-price { color: #08283F; font-size: 25px; font-weight: 800; margin-bottom: 7px; }
+.plan-price small { color: #54758A; font-size: 13px; font-weight: 400; }
+.plan-detail { min-height: 20px; }
+.btn.btn-primary {
+    display: inline-block;
+    margin-top: auto;
+    border-radius: 7px;
+    background: #14A8DC;
+    color: #FFFFFF;
+    padding: 12px 17px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+.btn.btn-primary:hover { background: #0C83B5; }
+.plans-note { margin-top: 25px; font-size: 13px; }
+
+/* PRESENTACION DEL SERVICIO DE TELEVISION */
+.tv-showcase {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    padding: 85px 7%;
+    color: #FFFFFF;
+    background-color: #08283F;
+    /* Reemplaza tv-background.jpg para personalizar la fotografía de fondo. */
+    background-image: linear-gradient(100deg, rgba(5, 22, 35, .91), rgba(5, 22, 35, .58)), url("./assets/images/tv-background.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Páginas legales */
+.legal-page { background: #EFF8FB; padding-bottom: 75px; }
+.legal-hero { padding: 65px 7% 55px; color: #FFFFFF; background: #147FA5; }
+.legal-hero > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+.legal-hero h1 { color: #FFFFFF; font-size: clamp(34px, 5vw, 50px); line-height: 1.15; margin-bottom: 15px; }
+.legal-hero p:last-child { color: #EAF7FC; font-size: 17px; line-height: 1.6; }
+.legal-content { display: grid; gap: 20px; width: min(1200px, 86%); margin: 40px auto 0; }
+.legal-card { padding: 28px 32px; border: 1px solid #D5EAF2; border-radius: 14px; background: #FFFFFF; box-shadow: 0 8px 25px rgba(8, 40, 63, .05); }
+.legal-card h2 { color: #12364C; font-size: 23px; margin-bottom: 15px; }
+.legal-card h3 { color: #147FB5; font-size: 17px; margin-bottom: 10px; }
+.legal-card p, .legal-card li { color: #54758A; font-size: 15px; line-height: 1.75; }
+.legal-card p + p { margin-top: 12px; }
+.legal-card ul, .legal-card ol { padding-left: 22px; }
+.legal-card a:not(.legal-button) { color: #087FA5; }
+.legal-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.legal-button { display: inline-flex; align-items: center; margin-top: 20px; padding: 12px 18px; border-radius: 7px; background: #14A8DC; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; }
+.legal-button:hover { background: #0C83B5; }
+.legal-button.secondary { background: #147FA5; }
+.legal-note { margin-top: 18px; padding: 14px 17px; border-left: 4px solid #14A8DC; background: #EFF8FB; }
+.legal-source { color: #BBDCE7; font-size: 13px; text-decoration: none; }
+.legal-source:hover { color: #FFFFFF; }
+.legal-library-group { margin-top: 14px; border: 1px solid #D5EAF2; border-radius: 10px; background: #F7FBFD; }
+.legal-library-group summary { padding: 15px 18px; color: #12364C; font-weight: 700; cursor: pointer; }
+.legal-file-list { max-height: 420px; overflow: auto; margin: 0; padding: 0 18px 16px 38px !important; }
+.legal-file-list li { padding: 6px 0; }
+.legal-file-list a { color: #087FA5; text-decoration: none; overflow-wrap: anywhere; }
+.legal-file-list a:hover { text-decoration: underline; }
+.legal-file-list span { color: #54758A; font-size: 12px; }
+@media (max-width: 700px) {
+    .legal-columns { grid-template-columns: 1fr; gap: 18px; }
+    .legal-card { padding: 23px 20px; }
+    .legal-hero { padding: 50px 6% 42px; }
+    .legal-content { width: 88%; }
+}
+
+.tv-showcase-content { width: 100%; max-width: 1200px; margin: auto; }
+.tv-eyebrow { color: #55C5E5; font-size: 13px; font-weight: 700; letter-spacing: 2px; margin-bottom: 18px; }
+.tv-showcase h2 { max-width: 780px; color: #FFFFFF; font-size: clamp(36px, 5vw, 58px); line-height: 1.1; margin-bottom: 18px; }
+.tv-intro { max-width: 720px; color: #DCEFF5; font-size: 18px; line-height: 1.65; }
+.tv-highlights { display: flex; flex-wrap: wrap; gap: 14px; margin: 35px 0 30px; }
+.tv-highlight { display: flex; align-items: center; gap: 14px; min-width: 220px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: rgba(255,255,255,.14); backdrop-filter: blur(8px); }
+.tv-highlight-icon { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; background: #55C5E5; color: #08283F; font-size: 16px; font-weight: 800; }
+.tv-highlight strong, .tv-highlight small { display: block; }
+.tv-highlight strong { font-size: 16px; margin-bottom: 4px; }
+.tv-highlight small { color: #DCEFF5; font-size: 13px; line-height: 1.4; }
+.tv-extra .tv-highlight-icon { background: #FFFFFF; }
+.tv-cta { display: inline-flex; align-items: center; gap: 12px; border-radius: 30px; background: #14A8DC; color: #FFFFFF; padding: 14px 22px; text-decoration: none; font-size: 15px; font-weight: 700; transition: background .2s, transform .2s; }
+.tv-cta:hover { background: #0C83B5; transform: translateY(-2px); }
+.tv-footnote { color: #DCEFF5; font-size: 13px; margin-top: 18px; }
+
+/* Superficies mas claras para acercar el sitio al cian de la marca. */
+:root {
+    --blue-deep: #124967;
+    --blue-navy: #147FA5;
+    --blue-mid: #176D91;
+    --blue-sky: #14A8DC;
+}
+
+.hero { background: #147FA5; }
+.hero-image { background: #2789AC; }
+.services-section { background: #0F6F98; }
+.service-card { background: #176D91; }
+.service-card:hover { background: #0D83AE; }
+.internet-image { background: linear-gradient(135deg, #2789AC, #55C5E5); }
+.television-image { background: linear-gradient(135deg, #176D91, #2789AC); }
+.radio-image { background: linear-gradient(135deg, #147FA5, #3CA6C8); }
+.main-footer { background: #124967; }
+.plans-hero { background: #147FA5; }
+.tv-showcase {
+    background-color: #147FA5;
+    background-image: linear-gradient(100deg, rgba(8, 58, 84, .76), rgba(8, 76, 105, .48)), url("./assets/images/tv-background.jpg");
+}
+
+
+/* =================================
+   ADAPTACIÓN A TABLETS
+================================= */
+
+@media (max-width: 800px) {
+
+    .tv-showcase { min-height: 520px; padding: 70px 6%; }
+    .plans-hero h1 { font-size: 42px; }
+    .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .main-header {
+        padding: 0 5%;
+    }
+
+    .nav-menu {
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 70px 6%;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+    }
+
+    .hero-image {
+        height: 300px;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 30px;
+    }
+
+    .stat-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .coverage-heading h2 {
+        font-size: 32px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =================================
+   ADAPTACIÓN A CELULARES
+================================= */
+
+@media (max-width: 480px) {
+
+    .tv-showcase { min-height: 0; padding: 60px 6%; }
+    .tv-intro { font-size: 16px; }
+    .tv-highlights { flex-direction: column; }
+    .tv-highlight { min-width: 0; }
+    .tv-cta { font-size: 14px; }
+    .plans-hero { padding: 45px 6% 55px; }
+    .plans-hero h1 { font-size: 36px; }
+    .plans-section { padding: 55px 6%; }
+    .plans-heading h2 { font-size: 29px; }
+    .plans-grid { grid-template-columns: 1fr; }
+
+    .main-header {
+        height: 75px;
+        padding: 0 5%;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .nav-menu {
+        gap: 10px;
+    }
+
+    .nav-menu a {
+        font-size: 11px;
+    }
+
+    .nav-menu .payment-button {
+        padding: 10px;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .hero-text h1 {
+        font-size: 36px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-image {
+        height: 250px;
+    }
+
+    .coverage-section {
+        padding: 60px 6% 45px;
+    }
+
+    .coverage-heading h2 {
+        font-size: 29px;
+    }
+
+    .stat-item h3 {
+        font-size: 32px;
+    }
+
+    .stat-item p {
+        font-size: 13px;
+    }
+
+    .stat-icon svg {
+        width: 45px;
+        height: 45px;
+        max-width: 45px;
+        max-height: 45px;
+        flex-basis: 45px;
+    }
+
+    .municipalities {
+        padding: 22px 18px;
+    }
+
+    .municipality-list {
+        gap: 8px;
+    }
+
+    .municipality {
+        font-size: 13px;
+        padding: 8px 11px;
+    }
+
+    .services-section {
+        padding: 55px 6%;
+    }
+
+    .services-heading h2 {
+        font-size: 27px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .service-content {
+        min-height: 165px;
+    }
+
+    .service-image {
+        height: 190px;
+    }
+
+    .contact-section {
+        padding: 60px 6%;
+    }
+
+    .contact-heading h2 {
+        font-size: 29px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-footer {
+        padding: 50px 6% 0;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+

@@ -1,0 +1,130 @@
+.normativity-page {
+    background: #EFF8FB;
+    padding-bottom: 80px;
+}
+
+.normativity-hero {
+    padding: 68px 7% 58px;
+    color: #FFFFFF;
+    background: linear-gradient(120deg, #147FA5, #14A8DC);
+}
+
+.normativity-hero > * {
+    display: block;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.normativity-hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(38px, 5vw, 56px);
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.normativity-hero p:last-child {
+    color: #EAF7FC;
+    max-width: 760px;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.normativity-content {
+    width: min(1200px, 86%);
+    margin: 38px auto 0;
+    display: grid;
+    gap: 20px;
+}
+
+.normativity-intro,
+.normativity-card {
+    background: #FFFFFF;
+    border: 1px solid #D5EAF2;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(8, 40, 63, .045);
+}
+
+.normativity-intro { padding: 28px 32px; }
+.normativity-intro h2,
+.normativity-card h2 { color: #12364C; font-size: 23px; margin-bottom: 15px; }
+.normativity-intro p { color: #54758A; font-size: 15px; line-height: 1.7; }
+.normativity-intro p + p { margin-top: 10px; }
+
+.normativity-categories {
+    column-count: 3;
+    column-gap: 18px;
+}
+
+.normativity-card { padding: 24px; }
+
+.normativity-categories > .normativity-card {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 18px;
+    break-inside: avoid;
+}
+.normativity-card h2 { font-size: 20px; margin-bottom: 15px; }
+.normativity-card p { color: #54758A; font-size: 14px; line-height: 1.6; margin: -5px 0 13px; }
+
+.norm-document {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #E7F1F5;
+    color: #315C75;
+    font-size: 14px;
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+.norm-document:hover { color: #087FA5; }
+.norm-document span { flex: 0 0 auto; color: #0E91C4; font-size: 11px; font-weight: 700; }
+.norm-resolutions { grid-column: auto; }
+.norm-year { border-top: 1px solid #DCEBF2; }
+.norm-year summary { padding: 13px 2px; color: #147FA5; font-size: 15px; font-weight: 700; cursor: pointer; }
+.norm-year .norm-document { margin-left: 12px; }
+
+.matrix-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.matrix-card h2 { margin-bottom: 8px; }
+.matrix-card p { margin: 0; }
+.norm-eyebrow { color: #0E91C4 !important; font-size: 11px !important; font-weight: 700; letter-spacing: 1.5px; margin: 0 0 8px !important; }
+.norm-download { flex: 0 0 auto; padding: 13px 18px; border-radius: 8px; background: #14A8DC; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none; }
+.norm-download:hover { background: #0C83B5; }
+
+.supplementary-documents { padding: 0; overflow: hidden; }
+.supplementary-documents > summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px; cursor: pointer; list-style: none; }
+.supplementary-documents > summary::-webkit-details-marker { display: none; }
+.supplementary-documents > summary strong,
+.supplementary-documents > summary small { display: block; }
+.supplementary-documents > summary strong { color: #12364C; font-size: 20px; }
+.supplementary-documents > summary small { color: #54758A; font-size: 13px; margin-top: 7px; }
+.supplementary-documents > summary b { color: #14A8DC; font-size: 26px; }
+.supplementary-documents[open] > summary { border-bottom: 1px solid #DCEBF2; }
+.supplementary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; padding: 10px 24px 24px; }
+.supplementary-grid a { display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid #E7F1F5; color: #315C75; font-size: 13px; text-decoration: none; }
+.supplementary-grid a:hover { color: #087FA5; }
+.supplementary-grid span { flex: 0 0 auto; color: #0E91C4; font-size: 11px; font-weight: 700; }
+
+@media (max-width: 850px) {
+    .normativity-categories { column-count: 2; }
+}
+
+@media (max-width: 560px) {
+    .normativity-content { width: 90%; margin-top: 24px; }
+    .normativity-hero { padding: 50px 6% 42px; }
+    .normativity-categories { column-count: 1; }
+    .normativity-intro, .normativity-card { padding: 22px 19px; }
+    .matrix-card { align-items: flex-start; flex-direction: column; }
+    .supplementary-documents { padding: 0; }
+    .supplementary-documents > summary { padding: 20px; }
+    .supplementary-grid { grid-template-columns: 1fr; padding: 4px 20px 18px; }
+}

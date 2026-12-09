@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce los planes de internet, internet + TV y radioenlace de Ruralink en el Oriente Antioqueño.">
+    <title>Planes de internet | Ruralink</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar" aria-label="Navegación principal">
+            <a href="index.html#inicio" class="brand">RURALINK</a>
+            <ul class="nav-menu">
+                <li><a href="index.html#nosotros">Nosotros</a></li>
+                <li><a href="index.html#servicios">Servicios</a></li>
+                <li><a href="#planes" aria-current="page">Planes</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="plans-hero">
+            <div class="plans-hero-content">
+                <a class="back-link" href="index.html#servicios">← Volver al inicio</a>
+                <p class="hero-subtitle">PLANES RURALINK</p>
+                <h1>Encuentra el plan para tu hogar</h1>
+                <p>Internet para la ciudad y el campo, con opciones de fibra óptica, televisión y radioenlace.</p>
+            </div>
+        </section>
+
+        <section class="plans-section" id="planes">
+            <div class="plans-container">
+                <div class="plans-heading">
+                    <h2>Nuestros planes</h2>
+                    <p>Elige el servicio y consulta disponibilidad para tu dirección.</p>
+                    <p class="plans-tax-note"><strong>Ten en cuenta:</strong> los estratos 1, 2 y 3 están exentos de IVA en el servicio de internet.</p>
+                </div>
+
+                <div class="plans-filters" role="group" aria-label="Filtrar planes">
+                    <button class="filter-btn active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+                    <button class="filter-btn" type="button" data-filter="internet" aria-pressed="false">Internet</button>
+                    <button class="filter-btn" type="button" data-filter="tv" aria-pressed="false">Internet + TV</button>
+                    <button class="filter-btn" type="button" data-filter="radioenlace" aria-pressed="false">Radioenlace</button>
+                </div>
+
+                <div class="plans-grid" id="plansContainer" aria-live="polite"></div>
+                <p class="plans-note">Precios mensuales consultados en la página oficial de Ruralink. La disponibilidad depende de la cobertura y aplican condiciones de permanencia. Confirma el precio final y las condiciones con Ruralink antes de contratar.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html#inicio" class="footer-logo">RURALINK</a>
+                <p>Conectamos el campo con el mundo. Llevamos conectividad al Oriente Antioqueño.</p>
+            </div>
+            <div class="footer-column"><h3>Explora</h3><a href="index.html#inicio">Inicio</a><a href="index.html#nosotros">Nosotros</a><a href="#planes">Planes</a></div>
+            <div class="footer-column"><h3>Atención</h3><a href="index.html#contacto">Contacto</a><a href="index.html#contacto">Canales de atención</a></div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="currentYear">2026</span> Ruralink. Todos los derechos reservados.</p>
+            <p>Oriente Antioqueño, Colombia.</p>
+        </div>
+    </footer>
+</body>
+</html>
