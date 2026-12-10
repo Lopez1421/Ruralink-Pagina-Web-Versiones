@@ -37,19 +37,30 @@
     }
 
     const targets = document.querySelectorAll([
-        "main > section",
         ".hero-content",
+        ".coverage-heading",
         ".legal-hero",
         ".normativity-hero",
         ".authority-hero",
         ".plans-hero-content",
         ".billing-hero-inner",
         ".stat-item",
+        ".municipalities",
+        ".municipality",
+        ".services-heading",
+        ".tv-eyebrow",
+        ".tv-showcase h2",
+        ".tv-intro",
         ".tv-highlight",
         ".service-card",
         ".plan-card",
+        ".plans-heading",
+        ".plans-filters",
+        ".plans-note",
         ".contact-heading",
         ".contact-card",
+        ".speedtest-image-card",
+        ".speedtest-content",
         ".legal-card",
         ".normativity-intro",
         ".normativity-card",
@@ -74,23 +85,33 @@
 
     if (revealImmediately) {
         targets.forEach((element) => element.classList.add("is-visible"));
+        if (!reduceMotion) animateCountersOnce(document.querySelector(".stats-container"));
         return;
+    }
+
+    function reveal(element) {
+        const siblings = Array.from(element.parentElement.children)
+            .filter((child) => child.classList.contains("scroll-reveal"));
+        const delay = Math.min(Math.max(siblings.indexOf(element), 0) % 5 * 45, 180);
+        element.style.setProperty("--reveal-delay", `${delay}ms`);
+        element.classList.add("is-visible");
+        if (element.matches(".stat-item")) {
+            animateCountersOnce(element.closest(".stats-container"));
+        }
     }
 
     const observer = new IntersectionObserver((entries, currentObserver) => {
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            const siblings = Array.from(entry.target.parentElement.children)
-                .filter((child) => child.classList.contains("scroll-reveal"));
-            const delay = Math.min(Math.max(siblings.indexOf(entry.target), 0) % 5 * 65, 260);
-            entry.target.style.setProperty("--reveal-delay", `${delay}ms`);
-            entry.target.classList.add("is-visible");
-            if (entry.target.matches(".stat-item")) {
-                animateCountersOnce(entry.target.closest(".stats-container"));
-            }
+            reveal(entry.target);
             currentObserver.unobserve(entry.target);
         });
-    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+    }, { threshold: 0, rootMargin: "0px" });
 
-    targets.forEach((element) => observer.observe(element));
+    targets.forEach((element) => {
+        const bounds = element.getBoundingClientRect();
+        const visibleOnLoad = bounds.top < window.innerHeight && bounds.bottom > 0;
+        if (visibleOnLoad) reveal(element);
+        else observer.observe(element);
+    });
 })();
