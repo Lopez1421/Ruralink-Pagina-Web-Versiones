@@ -66,6 +66,14 @@
 
     const targets = document.querySelectorAll([
         ".hero-content",
+        ".about-hero-copy",
+        ".about-hero-image",
+        ".about-section-heading",
+        ".about-story-image",
+        ".about-story-copy",
+        ".about-purpose-card",
+        ".about-team-copy",
+        ".about-team-image",
         ".coverage-heading",
         ".legal-hero",
         ".normativity-hero",
