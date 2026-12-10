@@ -1,5 +1,33 @@
 (() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navLinks");
+
+    if (menuToggle && navMenu) {
+        const closeMenu = () => {
+            navMenu.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Abrir menú");
+        };
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+            navMenu.classList.toggle("active", isOpen);
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+        });
+
+        navMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") closeMenu();
+        });
+        document.addEventListener("click", (event) => {
+            if (!event.target.closest(".navbar")) closeMenu();
+        });
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 900) closeMenu();
+        });
+    }
 
     function animateCounter(item) {
         const counter = item.querySelector("[data-counter]");

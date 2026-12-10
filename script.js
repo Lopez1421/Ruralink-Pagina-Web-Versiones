@@ -181,24 +181,6 @@ if (plansContainer) {
    MENÚ PARA CELULARES
 ================================= */
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("active");
-    });
-}
-
-document.querySelectorAll(".nav-links a").forEach(enlace => {
-
-    enlace.addEventListener("click", () => {
-        if (navLinks) navLinks.classList.remove("active");
-    });
-
-});
-
-
 /* =================================
    AÑO AUTOMÁTICO
 ================================= */
