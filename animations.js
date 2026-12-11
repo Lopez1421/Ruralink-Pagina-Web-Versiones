@@ -85,6 +85,8 @@
         ".municipality",
         ".services-heading",
         ".tv-eyebrow",
+        ".channels-hero-content",
+        ".channel-category",
         ".tv-showcase h2",
         ".tv-intro",
         ".tv-highlight",

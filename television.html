@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora los canales de televisión de Ruralink organizados por categorías: nacionales, regionales, infantiles, deportes, películas, música y más.">
+    <title>Canales de televisión | Ruralink</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./television.css">
+    <script src="./television.js" defer></script>
+    <script src="./animations.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar" aria-label="Navegación principal">
+            <a href="index.html#inicio" class="brand"><img src="./assets/images/ruralink-logo.png" alt="Ruralink" class="brand-logo"></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+            <ul class="nav-menu" id="navLinks">
+                <li><a href="index.html#inicio">Inicio</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="index.html#servicios">Servicios</a></li>
+                <li><a href="planes.html#planes">Planes</a></li>
+                <li><a href="pagar-factura.html" class="payment-button">Pagar factura ↗</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="television-page">
+        <section class="channels-hero">
+            <div class="channels-hero-content">
+                <a class="channels-back-link" href="index.html#television">← Volver al inicio</a>
+                <p class="tv-eyebrow">ENTRETENIMIENTO PARA TODA LA CASA</p>
+                <h1>La televisión de calidad se vive aquí</h1>
+                <p class="channels-hero-description">Descubre nuestra variedad de canales y encuentra programación para compartir en familia.</p>
+                <div class="channels-hero-tags">
+                    <span>107 canales en alta definición</span>
+                    <span>Hasta 3 puntos de televisión</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="channels-catalog" aria-labelledby="channels-title">
+            <div class="channels-container">
+                <div class="channels-heading">
+                    <p class="channels-eyebrow">POR CATEGORÍAS</p>
+                    <h2 id="channels-title">Por eso disfruta de nuestra programación</h2>
+                    <p>Explora la selección de canales y encuentra tus favoritos.</p>
+                </div>
+                <nav class="channels-category-nav" id="channelCategoryNav" aria-label="Categorías de canales"></nav>
+                <div id="channelCatalog" class="channel-catalog-list"></div>
+            </div>
+        </section>
+
+        <section class="channels-cta">
+            <div class="channels-container channels-cta-inner">
+                <div>
+                    <p class="channels-eyebrow">TELEVISIÓN RURALINK</p>
+                    <h2>Disfruta tus programas favoritos en cada espacio</h2>
+                    <p>Conoce nuestros planes de Internet + TV y consulta disponibilidad para tu hogar.</p>
+                </div>
+                <a href="planes.html?tipo=tv" class="channels-cta-button">Conocer planes de Internet + TV <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html#inicio" class="footer-logo"><img src="./assets/images/ruralink-logo.png" alt="Ruralink"></a>
+                <p>Conectamos el campo con el mundo. Llevamos conectividad al Oriente Antioqueño.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Contacto</h3>
+                <p>Calle 30 #31-40 Mall la Gran Manzana Loc 303 Marinilla, Ant</p>
+                <a href="tel:+573009146110">Llamadas: 300 914 61 10</a>
+                <a href="https://wa.me/573117747126" target="_blank" rel="noopener noreferrer">WhatsApp: 311 774 71 26</a>
+                <a href="https://wa.me/573103770599" target="_blank" rel="noopener noreferrer">WhatsApp: 310 377 05 99</a>
+                <a href="mailto:contacto@ruralink.com.co">Mail: contacto@ruralink.com.co</a>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <a href="normatividad.html">Normatividad</a>
+                <a href="calidad-internet.html">Calidad en el servicio de internet</a>
+                <a href="indicadores-servicio.html">Indicadores del servicio</a>
+                <a href="autoridades.html">Autoridades: Limitación de contenido conforme a la ley</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Ruralink. Todos los derechos reservados.</p>
+            <p>Oriente Antioqueño, Colombia.</p>
+        </div>
+    </footer>
+</body>
+</html>
