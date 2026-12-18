@@ -26,11 +26,16 @@
 
     <main>
         <section class="plans-hero">
-            <div class="plans-hero-content">
-                <a class="back-link" href="index.html#servicios">← Volver al inicio</a>
-                <p class="hero-subtitle">PLANES RURALINK</p>
-                <h1>Encuentra el plan para tu hogar</h1>
-                <p>Internet para la ciudad y el campo, con opciones de fibra óptica, televisión y radioenlace.</p>
+            <div class="plans-hero-background" aria-hidden="true">
+                <img src="./assets/images/plans-home-hero.png" alt="">
+            </div>
+            <div class="plans-hero-inner">
+                <div class="plans-hero-content">
+                    <a class="back-link" href="index.html#servicios">← Volver al inicio</a>
+                    <p class="hero-subtitle">PLANES RURALINK</p>
+                    <h1>Encuentra el plan para tu hogar</h1>
+                    <p>Internet para la ciudad y el campo, con opciones de fibra óptica, televisión y radioenlace.</p>
+                </div>
             </div>
         </section>
 
@@ -42,15 +47,73 @@
                     <p class="plans-tax-note"><strong>Ten en cuenta:</strong> los estratos 1, 2 y 3 están exentos de IVA en el servicio de internet.</p>
                 </div>
 
-                <div class="plans-filters" role="group" aria-label="Filtrar planes">
-                    <button class="filter-btn active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
-                    <button class="filter-btn" type="button" data-filter="internet" aria-pressed="false">Internet</button>
-                    <button class="filter-btn" type="button" data-filter="tv" aria-pressed="false">Internet + TV</button>
-                    <button class="filter-btn" type="button" data-filter="radioenlace" aria-pressed="false">Radioenlace</button>
-                </div>
+                <div class="plan-finder" id="planFinder">
+                    <div class="plan-step">
+                        <p class="plan-step-label"><span>PASO 1</span> ¿Dónde necesitas nuestro servicio?</p>
+                        <div class="municipality-picker" id="municipalityPicker">
+                            <button class="municipality-trigger" id="municipalityTrigger" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="municipalityMenu">
+                                <span class="municipality-trigger-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                                <span class="municipality-trigger-copy"><small>Elige dónde te conectamos</small><strong id="municipalitySelectedLabel">Selecciona tu municipio</strong></span>
+                                <span class="municipality-trigger-caret" aria-hidden="true">⌄</span>
+                            </button>
+                            <div class="municipality-menu" id="municipalityMenu" role="dialog" aria-label="Selecciona tu municipio" hidden>
+                                <div class="municipality-options" id="municipalityOptions"></div>
+                                <p class="municipality-menu-hint">Elige un lugar para ver las opciones disponibles.</p>
+                            </div>
+                            <select id="municipalitySelect" aria-describedby="municipalityHint" hidden>
+                                <option value="">Selecciona tu municipio</option>
+                                <option value="Marinilla">Marinilla</option>
+                                <option value="El Santuario">El Santuario</option>
+                                <option value="El Carmen">El Carmen</option>
+                                <option value="Cocorná">Cocorná</option>
+                                <option value="San Francisco">San Francisco</option>
+                                <option value="Rionegro">Rionegro</option>
+                                <option value="Guarne">Guarne</option>
+                                <option value="Granada">Granada</option>
+                                <option value="San Vicente">San Vicente</option>
+                                <option value="El Peñol">El Peñol</option>
+                                <option value="Guatapé">Guatapé</option>
+                            </select>
+                        </div>
+                        <p class="plan-step-hint" id="municipalityHint"><span aria-hidden="true">✓</span> Elige un municipio para consultar sus opciones de servicio.</p>
+                    </div>
 
-                <div class="plans-grid" id="plansContainer" aria-live="polite"></div>
-                <p class="plans-note">Precios mensuales consultados en la página oficial de Ruralink. La disponibilidad depende de la cobertura y aplican condiciones de permanencia. Confirma el precio final y las condiciones con Ruralink antes de contratar.</p>
+                    <div class="plan-step" id="zoneStep" hidden>
+                        <label><span>PASO 2</span> ¿Tu dirección está en zona urbana o rural?</label>
+                        <div class="plan-choice-grid plan-zone-choices" role="group" aria-label="Selecciona el tipo de zona">
+                            <button class="plan-choice" type="button" data-zone="urbana" aria-pressed="false">
+                                <span class="plan-choice-icon" aria-hidden="true">⌂</span>
+                                <strong>Zona urbana</strong>
+                                <small>Cabecera municipal</small>
+                            </button>
+                            <button class="plan-choice" type="button" data-zone="rural" aria-pressed="false">
+                                <span class="plan-choice-icon" aria-hidden="true">⌂</span>
+                                <strong>Zona rural</strong>
+                                <small>Veredas y sectores rurales</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="plan-step" id="serviceStep" hidden>
+                        <label><span>PASO 3</span> ¿Qué servicio buscas?</label>
+                        <div class="plan-choice-grid" id="serviceChoices" role="group" aria-label="Servicios disponibles"></div>
+                    </div>
+
+                    <div class="plan-step plan-results-step" id="resultsStep" hidden>
+                        <label><span>PASO 4</span> Planes disponibles</label>
+                        <p class="selected-coverage" id="selectedCoverage"></p>
+                        <div class="plans-grid" id="plansContainer" aria-live="polite"></div>
+                    </div>
+
+                    <div class="coverage-pending" id="coveragePending" role="status" hidden>
+                        <span class="coverage-pending-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                        <div>
+                            <h3 id="coveragePendingTitle">Estamos confirmando la cobertura</h3>
+                            <p>Estamos organizando la disponibilidad de planes para este municipio. Escríbenos con tu dirección y te ayudamos a confirmar las opciones.</p>
+                            <a class="btn btn-primary" id="coverageContact" href="https://wa.me/573117747126" target="_blank" rel="noopener noreferrer">Consultar cobertura por WhatsApp ↗</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
