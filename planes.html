@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="instant-anchor-scroll">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,7 +18,7 @@
                 <li><a href="index.html#inicio">Inicio</a></li>
                 <li><a href="nosotros.html">Nosotros</a></li>
                 <li><a href="index.html#servicios">Servicios</a></li>
-                <li><a href="#planes" aria-current="page">Planes</a></li>
+                <li><a href="planes.html" aria-current="page">Planes</a></li>
                 <li><a href="pagar-factura.html" class="payment-button">Pagar factura ↗</a></li>
             </ul>
         </nav>
@@ -114,6 +114,49 @@
                         </div>
                     </div>
                 </div>
+
+                <section class="plan-comparator" id="planComparator" aria-labelledby="planComparatorTitle">
+                    <div class="plan-comparator-heading">
+                        <div>
+                            <p class="plan-comparator-eyebrow">COMPARA ANTES DE ELEGIR</p>
+                            <h2 id="planComparatorTitle">Planes disponibles en tu zona</h2>
+                            <p>Compara megas, tecnología, beneficios y precio mensual según el estrato de tu vivienda.</p>
+                        </div>
+                        <label class="stratum-picker" for="stratumSelect">
+                            <span>Estrato de tu vivienda</span>
+                            <select id="stratumSelect" aria-describedby="stratumHelp">
+                                <option value="1">Estrato 1</option>
+                                <option value="2">Estrato 2</option>
+                                <option value="3">Estrato 3</option>
+                                <option value="4">Estrato 4</option>
+                                <option value="5">Estrato 5</option>
+                                <option value="6">Estrato 6</option>
+                            </select>
+                        </label>
+                    </div>
+                    <p class="comparator-location" id="comparatorLocation" aria-live="polite">Selecciona tu municipio y zona para ver los planes configurados.</p>
+                    <div class="comparator-empty" id="comparatorEmpty">
+                        <span aria-hidden="true">⌖</span>
+                        <p>Elige tu municipio y zona arriba. Aquí verás una comparación de las opciones disponibles.</p>
+                    </div>
+                    <div class="comparator-table-wrap" id="comparatorTableWrap" hidden>
+                        <table class="comparator-table">
+                            <caption class="visually-hidden">Comparación de planes disponibles por municipio, zona y estrato</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Servicio</th>
+                                    <th scope="col">Velocidad</th>
+                                    <th scope="col">Tecnología</th>
+                                    <th scope="col">¿Qué incluye?</th>
+                                    <th scope="col">Precio publicado / mes</th>
+                                    <th scope="col" id="stratumPriceHeading">Precio según estrato 1 / mes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparatorRows"></tbody>
+                        </table>
+                    </div>
+                    <p class="comparator-disclaimer" id="stratumHelp">Para estratos 1, 2 y 3, Ruralink publica Internet exento de IVA. Para estratos 4, 5 y 6 se muestra una estimación que suma 19% al componente de Internet; en Internet + TV se usa como referencia la tarifa publicada de Internet solo de igual velocidad. Confirma el valor final y la cobertura con Ruralink.</p>
+                </section>
             </div>
         </section>
     </main>

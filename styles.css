@@ -27,6 +27,10 @@ html {
     scroll-behavior: smooth;
 }
 
+html.instant-anchor-scroll {
+    scroll-behavior: auto;
+}
+
 body {
     font-family: Arial, sans-serif;
     color: #12364C;
@@ -933,6 +937,7 @@ a {
 .plan-choice { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; column-gap: 12px; min-height: 84px; padding: 14px 16px; border: 1px solid #D5EAF2; border-radius: 14px; background: #FFFFFF; color: #12364C; text-align: left; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
 .plan-choice:hover, .plan-choice.active { transform: translateY(-2px); border-color: #14A8DC; background: #F3FBFE; box-shadow: 0 7px 18px rgba(8,40,63,.07); }
 .plan-choice-icon { display: grid; grid-row: span 2; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: #E6F7FC; color: #0B91C3; font-size: 25px; font-weight: 700; }
+.plan-choice-icon svg { display: block; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .plan-choice strong { align-self: end; font-size: 15px; }
 .plan-choice small { align-self: start; margin-top: 4px; color: #668497; font-size: 12px; line-height: 1.4; }
 .plan-choice:focus-visible { outline: 3px solid rgba(20,168,220,.35); outline-offset: 2px; }
@@ -946,6 +951,43 @@ a {
 .selected-coverage { margin: -2px 0 18px; color: #668497; font-size: 14px; }
 .plan-service-label { color: #147FB5; font-size: 25px; font-weight: 800; }
 .plan-finder [hidden] { display: none !important; }
+
+.plan-comparator {
+    margin-top: 28px;
+    padding: 28px;
+    overflow: hidden;
+    border: 1px solid #CBE7F1;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #FFFFFF 20%, #F2FAFD 100%);
+    box-shadow: 0 12px 32px rgba(8,40,63,.06);
+}
+.plan-comparator [hidden] { display: none !important; }
+.plan-comparator-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+.plan-comparator-eyebrow { margin-bottom: 7px; color: #0E91C4 !important; font-size: 11px; font-weight: 800; letter-spacing: 1.3px; }
+.plan-comparator-heading h2 { margin: 0 0 7px; color: #08283F; font-size: 27px; }
+.plan-comparator-heading > div > p:last-child { max-width: 700px; margin: 0; color: #54758A; font-size: 14px; line-height: 1.6; }
+.stratum-picker { display: grid; flex: 0 0 220px; gap: 7px; color: #12364C; font-size: 13px; font-weight: 700; }
+.stratum-picker select { width: 100%; min-height: 45px; padding: 0 13px; border: 1px solid #CBE7F1; border-radius: 11px; background: #FFFFFF; color: #12364C; font: inherit; font-weight: 600; cursor: pointer; }
+.stratum-picker select:focus-visible { outline: 3px solid rgba(20,168,220,.25); border-color: #14A8DC; }
+.comparator-location { margin: 0 0 13px; padding: 11px 14px; border-radius: 10px; background: #EAF7FB; color: #176B91; font-size: 13px; font-weight: 700; }
+.comparator-empty { display: flex; align-items: center; gap: 14px; min-height: 90px; padding: 18px; border: 1px dashed #A9DDEC; border-radius: 13px; background: rgba(255,255,255,.75); }
+.comparator-empty > span { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: #E4F6FB; color: #0E91C4; font-size: 24px; }
+.comparator-empty p { margin: 0; color: #54758A; font-size: 14px; line-height: 1.55; }
+.comparator-table-wrap { overflow-x: auto; border: 1px solid #D8EAF1; border-radius: 13px; background: #FFFFFF; }
+.comparator-table { width: 100%; min-width: 900px; border-collapse: collapse; color: #31546A; font-size: 13px; text-align: left; }
+.comparator-table th, .comparator-table td { padding: 14px 13px; border-bottom: 1px solid #E5F0F4; vertical-align: top; }
+.comparator-table thead th { background: #F2F9FC; color: #12364C; font-size: 12px; font-weight: 800; }
+.comparator-table tbody tr:last-child th, .comparator-table tbody tr:last-child td { border-bottom: 0; }
+.comparator-table tbody tr:hover { background: #F8FCFE; }
+.comparator-table tbody th { min-width: 175px; color: #12364C; font-weight: 700; }
+.comparator-table tbody td:nth-child(2) { min-width: 140px; color: #0B83B5; font-weight: 700; }
+.comparator-table tbody td:nth-child(4) { min-width: 190px; }
+.comparator-table tbody th small, .comparator-table tbody td small { display: block; margin-top: 5px; color: #668497; font-size: 11px; font-weight: 400; line-height: 1.4; }
+.comparator-table tbody td strong { color: #08283F; font-size: 14px; white-space: nowrap; }
+.comparator-table tbody td:last-child strong { color: #087FA5; }
+.comparator-disclaimer { margin: 14px 0 0; color: #668497; font-size: 12px; line-height: 1.6; }
+.comparator-disclaimer a { color: #087FA5; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .filter-btn:focus-visible, .btn:focus-visible, .nav-menu a:focus-visible {
     outline: 3px solid #55C5E5;
@@ -970,6 +1012,12 @@ a {
     border-top: 4px solid #14A8DC;
     transition: transform .2s, box-shadow .2s;
 }
+
+.plan-contact-card { justify-content: center; border-style: dashed; border-color: #A9DDEC; border-top-color: #14A8DC; background: linear-gradient(145deg, #FFFFFF, #EAF7FC); }
+.plan-contact-icon { display: grid; width: 38px; height: 38px; margin-bottom: 12px; place-items: center; border-radius: 50%; background: #DDF3FA; color: #0B91C3; font-size: 23px; font-weight: 600; }
+.plan-contact-eyebrow { margin-bottom: 7px; color: #0E91C4; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; }
+.plan-contact-description { margin: -7px 0 16px; color: #54758A; font-size: 14px; line-height: 1.55; }
+.plan-contact-card .btn { margin-top: 0; }
 
 .plan-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(9, 36, 58, .11); }
 .plan-card.plan-tv { border-top-color: #3C76B4; }
@@ -1302,6 +1350,9 @@ a {
     .plans-hero h1 { font-size: 42px; }
     .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .plan-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-comparator { padding: 22px 17px; }
+    .plan-comparator-heading { align-items: stretch; flex-direction: column; }
+    .stratum-picker { flex-basis: auto; max-width: 320px; }
 
     .hero {
         padding: 70px 6%;
@@ -1371,6 +1422,11 @@ a {
     .plans-heading h2 { font-size: 29px; }
     .plans-grid { grid-template-columns: 1fr; }
     .plan-finder { gap: 20px; padding: 19px 15px; }
+    .plan-comparator { margin-top: 20px; padding: 19px 13px; border-radius: 15px; }
+    .plan-comparator-heading h2 { font-size: 23px; }
+    .stratum-picker { max-width: none; }
+    .comparator-table { min-width: 780px; }
+    .comparator-table th, .comparator-table td { padding: 12px 10px; }
     .plan-choice-grid, .plan-zone-choices { grid-template-columns: 1fr; }
     .municipality-options { grid-template-columns: 1fr; }
     .municipality-menu { max-height: 340px; }

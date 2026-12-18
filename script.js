@@ -3,8 +3,18 @@
         "Marinilla",
         "El Santuario",
         "El Carmen",
-        "Cocorná"
+        "Cocorná",
+        "El Peñol",
+        "Guatapé",
+        "Granada",
+        "San Francisco",
+        "San Vicente",
+        "Guarne",
+        "Rionegro"
     ]);
+    const ruralWirelessOnlyMunicipalities = new Set(["El Peñol", "Guatapé"]);
+    const ruralZoneOnlyMunicipalities = new Set(["El Peñol", "Guatapé"]);
+    const urbanAndRuralRadioMunicipalities = new Set(["Granada", "San Francisco"]);
 
     const prices = {
         urbanInternet: [
@@ -18,6 +28,9 @@
         ],
         radio: [
             [8, 62700], [9, 76700], [11, 90800], [13, 107100]
+        ],
+        urbanRadio: [
+            [8, 37800], [9, 48600], [11, 59400]
         ]
     };
 
@@ -35,21 +48,22 @@
                 key: "internet",
                 name: "Solo internet",
                 description: "Fibra óptica para tu hogar.",
-                icon: "⌁",
-                plans: monthlyPlans(prices.urbanInternet, "Internet por fibra óptica", "Internet ilimitado", "Fibra óptica")
+                icon: "wifi",
+                plans: monthlyPlans(prices.urbanInternet, "Internet por fibra óptica", "Internet ilimitado", "Fibra óptica"),
+                morePlans: true
             },
             {
                 key: "internet-tv",
                 name: "Internet + TV",
                 description: "Conexión y 107 canales HD.",
-                icon: "▣",
+                icon: "tv",
                 plans: monthlyPlans(prices.internetTv, "Internet + TV por fibra óptica", "Incluye 107 canales HD", "Fibra óptica")
             },
             {
                 key: "tv",
                 name: "Solo televisión",
                 description: "Televisión para tu hogar.",
-                icon: "▣",
+                icon: "tv",
                 plans: [{ name: "Solo televisión", price: 40000, detail: "Servicio de televisión", technology: "Televisión" }]
             }
         ],
@@ -58,14 +72,15 @@
                 key: "internet",
                 name: "Solo internet",
                 description: "Fibra óptica, sujeta a cobertura.",
-                icon: "⌁",
-                plans: monthlyPlans(prices.ruralInternet, "Internet por fibra óptica", "Internet ilimitado · sujeto a cobertura", "Fibra óptica")
+                icon: "wifi",
+                plans: monthlyPlans(prices.ruralInternet, "Internet por fibra óptica", "Internet ilimitado · sujeto a cobertura", "Fibra óptica"),
+                morePlans: true
             },
             {
                 key: "internet-tv",
                 name: "Internet + TV",
                 description: "Fibra óptica y 107 canales HD.",
-                icon: "▣",
+                icon: "tv",
                 plans: monthlyPlans(prices.internetTv, "Internet + TV por fibra óptica", "Incluye 107 canales HD", "Fibra óptica")
             },
             {
@@ -79,7 +94,7 @@
                 key: "tv",
                 name: "Solo televisión",
                 description: "Televisión para tu hogar.",
-                icon: "▣",
+                icon: "tv",
                 plans: [{ name: "Solo televisión", price: 40000, detail: "Servicio de televisión", technology: "Televisión" }]
             }
         ]
@@ -101,12 +116,23 @@
     const municipalityMenu = document.getElementById("municipalityMenu");
     const municipalitySelectedLabel = document.getElementById("municipalitySelectedLabel");
     const municipalityOptions = document.getElementById("municipalityOptions");
+    const stratumSelect = document.getElementById("stratumSelect");
+    const comparatorLocation = document.getElementById("comparatorLocation");
+    const comparatorEmpty = document.getElementById("comparatorEmpty");
+    const comparatorTableWrap = document.getElementById("comparatorTableWrap");
+    const comparatorRows = document.getElementById("comparatorRows");
+    const stratumPriceHeading = document.getElementById("stratumPriceHeading");
 
     const formatCurrency = (amount) => amount.toLocaleString("es-CO", {
         style: "currency",
         currency: "COP",
         maximumFractionDigits: 0
     });
+
+    const serviceIcons = {
+        wifi: '<svg viewBox="0 0 24 24" fill="none"><path d="M2.5 8.8a15.7 15.7 0 0 1 19 0M5.7 12.2a10.4 10.4 0 0 1 12.6 0M8.9 15.6a5.2 5.2 0 0 1 6.2 0"/><circle cx="12" cy="19" r="1"/></svg>',
+        tv: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="7" width="17" height="12" rx="2"/><path d="m8 3 4 4 4-4M9 22h6m-3-3v3"/></svg>'
+    };
 
     const getRequestedService = () => {
         const requestedType = new URLSearchParams(window.location.search).get("tipo");
@@ -115,6 +141,76 @@
 
     let selectedMunicipality = "";
     let selectedZone = "";
+    let activeServices = [];
+
+    function getZoneLabel() {
+        if (selectedZone === "urbana") return urbanAndRuralRadioMunicipalities.has(selectedMunicipality) ? "Zona urbana radio" : "Zona urbana";
+        if (selectedZone === "rural-radio") return "Zona rural radio";
+        if (selectedZone === "rural-fiber") return "Zona rural fibra";
+        return urbanAndRuralRadioMunicipalities.has(selectedMunicipality) ? "Zona rural radio" : "Zona rural";
+    }
+
+    function getEstimatedStratumPrice(service, plan, stratum) {
+        const price = Number(plan.price);
+        if (stratum <= 3 || service.key === "tv") return { price, note: service.key === "tv" ? "Tarifa publicada; IVA por confirmar." : "Exento de IVA en Internet." };
+
+        let taxableInternetPrice = price;
+        if (service.key === "internet-tv") {
+            const internetService = activeServices.find((item) => item.key === "internet");
+            const matchingInternetPlan = internetService?.plans.find((item) => item.speed === plan.speed);
+            if (!matchingInternetPlan) return { price: null, note: "Confirma el precio final con Ruralink." };
+            taxableInternetPrice = Number(matchingInternetPlan.price);
+        }
+
+        return {
+            price: Math.round(price + (taxableInternetPrice * 0.19)),
+            note: service.key === "internet-tv" ? "Estimado: IVA sobre Internet; TV a tarifa publicada." : "Estimado con IVA del 19%."
+        };
+    }
+
+    function renderPlanComparator() {
+        if (!stratumSelect || !comparatorRows || !comparatorTableWrap || !comparatorEmpty) return;
+        const stratum = Number(stratumSelect.value || 1);
+        stratumPriceHeading.textContent = `Precio según estrato ${stratum} / mes`;
+        comparatorRows.innerHTML = "";
+
+        if (!selectedMunicipality || !selectedZone || !activeServices.length) {
+            comparatorLocation.textContent = "Selecciona tu municipio y zona para ver los planes configurados.";
+            comparatorTableWrap.hidden = true;
+            comparatorEmpty.hidden = false;
+            return;
+        }
+
+        comparatorLocation.textContent = `${selectedMunicipality} · ${getZoneLabel()} · ${activeServices.reduce((count, service) => count + service.plans.length, 0)} opciones disponibles`;
+        activeServices.forEach((service) => {
+            service.plans.forEach((plan) => {
+                const estimate = getEstimatedStratumPrice(service, plan, stratum);
+                const row = document.createElement("tr");
+                const speed = plan.speed ? `${plan.speed} Mbps simétricos` : "Solo televisión";
+                const benefits = plan.speed
+                    ? service.key === "internet-tv"
+                        ? "Internet ilimitado · 107 canales HD"
+                        : `${plan.detail} · subida y bajada iguales`
+                    : "Servicio de televisión para el hogar";
+                const estimateMarkup = estimate.price === null
+                    ? `<strong>Consultar</strong><small>${estimate.note}</small>`
+                    : `<strong>${formatCurrency(estimate.price)}</strong><small>${estimate.note}</small>`;
+
+                row.innerHTML = `
+                    <th scope="row"><strong>${service.name}</strong><small>${plan.name}</small></th>
+                    <td>${speed}</td>
+                    <td>${plan.technology}</td>
+                    <td>${benefits}</td>
+                    <td><strong>${formatCurrency(plan.price)}</strong><small>Tarifa mensual publicada</small></td>
+                    <td>${estimateMarkup}</td>
+                `;
+                comparatorRows.append(row);
+            });
+        });
+
+        comparatorEmpty.hidden = true;
+        comparatorTableWrap.hidden = false;
+    }
 
     function closeMunicipalityMenu(returnFocus = false) {
         if (!municipalityMenu || !municipalityTrigger) return;
@@ -168,6 +264,35 @@
         serviceStep.hidden = true;
         serviceChoices.innerHTML = "";
         selectedZone = "";
+        activeServices = [];
+        renderPlanComparator();
+    }
+
+    function configureZoneChoices(mode = "standard") {
+        const choices = Array.from(zoneButtons);
+        const labels = mode === "rionegro"
+            ? [
+                ["rural-radio", "Zona rural radio", "Internet por radioenlace"],
+                ["rural-fiber", "Zona rural fibra", "Fibra óptica y servicios disponibles"]
+            ]
+            : mode === "radio"
+                ? [
+                    ["urbana", "Zona urbana radio", "Radioenlace en la cabecera municipal"],
+                    ["rural", "Zona rural radio", "Radioenlace en veredas y sectores rurales"]
+                ]
+            : [
+                ["urbana", "Zona urbana", "Cabecera municipal"],
+                ["rural", "Zona rural", "Veredas y sectores rurales"]
+            ];
+
+        choices.forEach((button, index) => {
+            const [zone, title, detail] = labels[index];
+            button.dataset.zone = zone;
+            button.querySelector("strong").textContent = title;
+            button.querySelector("small").textContent = detail;
+            button.classList.remove("active");
+            button.setAttribute("aria-pressed", "false");
+        });
     }
 
     function handleMunicipalityChange() {
@@ -178,11 +303,13 @@
 
         if (!selectedMunicipality) {
             zoneStep.hidden = true;
+            configureZoneChoices();
             return;
         }
 
         if (!supportedMunicipalities.has(selectedMunicipality)) {
             zoneStep.hidden = true;
+            configureZoneChoices();
             coveragePendingTitle.textContent = `Estamos preparando los planes para ${selectedMunicipality}`;
             const message = `Hola Ruralink, quiero consultar la cobertura y los planes disponibles en ${selectedMunicipality}.`;
             coverageContact.href = `https://wa.me/573117747126?text=${encodeURIComponent(message)}`;
@@ -190,6 +317,17 @@
             return;
         }
 
+        if (ruralZoneOnlyMunicipalities.has(selectedMunicipality)) {
+            configureZoneChoices();
+            zoneStep.hidden = true;
+            showServiceChoices("rural");
+            return;
+        }
+
+        const zoneMode = selectedMunicipality === "Rionegro"
+            ? "rionegro"
+            : urbanAndRuralRadioMunicipalities.has(selectedMunicipality) ? "radio" : "standard";
+        configureZoneChoices(zoneMode);
         zoneStep.hidden = false;
     }
 
@@ -205,14 +343,48 @@
             button.setAttribute("aria-pressed", String(active));
         });
 
-        servicesByZone[zone].forEach((service) => {
+        let availableServices;
+        if (ruralWirelessOnlyMunicipalities.has(selectedMunicipality)
+            || (selectedMunicipality === "Rionegro" && zone === "rural-radio")) {
+            availableServices = [{
+                key: "radio",
+                name: "Solo internet",
+                description: "Conexión rural por radioenlace.",
+                icon: "wifi",
+                plans: monthlyPlans(prices.radio, "Solo internet por radioenlace", "Internet ilimitado", "Radioenlace")
+            }];
+        } else if (urbanAndRuralRadioMunicipalities.has(selectedMunicipality)) {
+            const isUrban = zone === "urbana";
+            const radioPlans = isUrban ? prices.urbanRadio : prices.radio;
+            availableServices = [{
+                key: "radio",
+                name: isUrban ? "Radioenlace" : "Solo internet",
+                description: isUrban
+                    ? "Internet por radioenlace en zona urbana."
+                    : "Internet por radioenlace en zona rural.",
+                icon: "wifi",
+                plans: monthlyPlans(
+                    radioPlans,
+                    isUrban ? "Internet por radioenlace" : "Solo internet por radioenlace",
+                    "Internet ilimitado",
+                    "Radioenlace"
+                )
+            }];
+        } else {
+            availableServices = servicesByZone[zone.startsWith("rural") ? "rural" : "urbana"];
+        }
+        activeServices = availableServices;
+        renderPlanComparator();
+
+        availableServices.forEach((service) => {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "plan-choice service-choice";
             button.dataset.service = service.key;
             button.setAttribute("aria-pressed", "false");
+            const iconMarkup = serviceIcons[service.icon] || `<span aria-hidden="true">${service.icon}</span>`;
             button.innerHTML = `
-                <span class="plan-choice-icon" aria-hidden="true">${service.icon}</span>
+                <span class="plan-choice-icon" aria-hidden="true">${iconMarkup}</span>
                 <strong>${service.name}</strong>
                 <small>${service.description}</small>
             `;
@@ -221,7 +393,7 @@
         });
 
         const requestedService = getRequestedService();
-        const matchingService = servicesByZone[zone].find((service) => service.key === requestedService);
+        const matchingService = availableServices.find((service) => service.key === requestedService);
         if (matchingService) showPlans(matchingService);
     }
 
@@ -234,13 +406,19 @@
             button.setAttribute("aria-pressed", String(active));
         });
 
-        const zoneLabel = selectedZone === "urbana" ? "Zona urbana" : "Zona rural";
+        let zoneLabel = selectedZone === "urbana" ? "Zona urbana" : "Zona rural";
+        if (selectedZone === "rural-radio") zoneLabel = "Zona rural radio";
+        if (selectedZone === "rural-fiber") zoneLabel = "Zona rural fibra";
+        if (urbanAndRuralRadioMunicipalities.has(selectedMunicipality)) {
+            zoneLabel = selectedZone === "urbana" ? "Zona urbana radio" : "Zona rural radio";
+        }
+        const ruralSelection = selectedZone.startsWith("rural");
         selectedCoverage.textContent = `${selectedMunicipality} · ${zoneLabel} · ${service.name}`;
 
         service.plans.forEach((plan) => {
             const card = document.createElement("article");
             const serviceClass = service.key === "radio" ? "plan-radio" : service.key.includes("tv") ? "plan-tv" : "plan-fiber";
-            card.className = `plan-card ${serviceClass} ${selectedZone === "rural" ? "zone-rural" : "zone-urban"}`;
+            card.className = `plan-card ${serviceClass} ${ruralSelection ? "zone-rural" : "zone-urban"}`;
 
             const message = `Hola Ruralink, quiero consultar disponibilidad del plan ${plan.name}${plan.speed ? ` de ${plan.speed} Mbps` : ""} en ${selectedMunicipality}, ${zoneLabel}. Valor publicado: ${formatCurrency(plan.price)} al mes.`;
             const whatsappUrl = `https://wa.me/573117747126?text=${encodeURIComponent(message)}`;
@@ -251,7 +429,7 @@
             card.innerHTML = `
                 <div class="plan-labels">
                     <span class="plan-category">${plan.technology}</span>
-                    <span class="plan-zone ${selectedZone === "rural" ? "rural" : "urban"}">${zoneLabel}</span>
+                    <span class="plan-zone ${ruralSelection ? "rural" : "urban"}">${zoneLabel}</span>
                 </div>
                 <h3>${plan.name}</h3>
                 ${speedMarkup}
@@ -261,11 +439,27 @@
             `;
             plansContainer.append(card);
         });
+
+        if (service.morePlans) {
+            const contactCard = document.createElement("article");
+            contactCard.className = "plan-card plan-contact-card";
+            const morePlansMessage = `Hola Ruralink, quiero consultar más opciones de velocidad para ${service.name} en ${selectedMunicipality}, ${zoneLabel}.`;
+            const morePlansWhatsappUrl = `https://wa.me/573117747126?text=${encodeURIComponent(morePlansMessage)}`;
+            contactCard.innerHTML = `
+                <span class="plan-contact-icon" aria-hidden="true">＋</span>
+                <p class="plan-contact-eyebrow">MÁS OPCIONES</p>
+                <h3>¿Necesitas más megas?</h3>
+                <p class="plan-contact-description">Pregunta por más planes disponibles para ${selectedMunicipality}.</p>
+                <a class="btn btn-primary" href="${morePlansWhatsappUrl}" target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp ↗</a>
+            `;
+            plansContainer.append(contactCard);
+        }
     }
 
     if (municipalitySelect) {
         buildMunicipalityOptions();
         municipalitySelect.addEventListener("change", handleMunicipalityChange);
+        stratumSelect?.addEventListener("change", renderPlanComparator);
         zoneButtons.forEach((button) => button.addEventListener("click", () => showServiceChoices(button.dataset.zone)));
 
         municipalityTrigger?.addEventListener("click", () => {
