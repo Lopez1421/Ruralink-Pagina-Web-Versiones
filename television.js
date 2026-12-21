@@ -15,8 +15,7 @@
         { name: "Religiosos", channels: ["Tele VID", "Cristovisión", "Teleamiga", "EWTN", "Enlace", "3ABN"] }
     ];
 
-    // Logos descargados de la página original de Ruralink. Se sirven desde el
-    // propio sitio para que la guía no dependa de recursos externos.
+    // Los logos se sirven desde archivos locales para que la guía no dependa de recursos externos.
     const logoFolder = "./assets/images/television/";
     const logos = {
         "Caracol Televisión": "logo-caracol.jpg",

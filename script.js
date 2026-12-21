@@ -55,8 +55,7 @@
                 name: "Solo internet",
                 description: "Fibra óptica para tu hogar.",
                 icon: "wifi",
-                plans: monthlyPlans(prices.urbanInternet, "Internet por fibra óptica", "Internet ilimitado", "Fibra óptica"),
-                morePlans: true
+                plans: monthlyPlans(prices.urbanInternet, "Internet por fibra óptica", "Internet ilimitado", "Fibra óptica")
             },
             {
                 key: "internet-tv",
@@ -79,8 +78,7 @@
                 name: "Solo internet",
                 description: "Fibra óptica, sujeta a cobertura.",
                 icon: "wifi",
-                plans: monthlyPlans(prices.ruralInternet, "Internet por fibra óptica", "Internet ilimitado · sujeto a cobertura", "Fibra óptica"),
-                morePlans: true
+                plans: monthlyPlans(prices.ruralInternet, "Internet por fibra óptica", "Internet ilimitado · sujeto a cobertura", "Fibra óptica")
             },
             {
                 key: "internet-tv",
@@ -408,6 +406,8 @@
                 icon: "wifi",
                 plans: monthlyPlans(prices.radio, "Solo internet por radioenlace", "Internet ilimitado", "Radioenlace")
             }];
+        } else if (selectedMunicipality === "Rionegro" && zone === "rural-fiber") {
+            availableServices = servicesByZone.rural.filter((service) => service.key !== "radio");
         } else if (urbanAndRuralRadioMunicipalities.has(selectedMunicipality)) {
             const isUrban = zone === "urbana";
             const radioPlans = isUrban ? prices.urbanRadio : prices.radio;
@@ -492,25 +492,10 @@
                 <p class="plan-price">${formatCurrency(plan.price)} <small>/ mes</small></p>
                 <p class="plan-installation-line"><span>Instalación</span><strong>${getInstallationPriceLabel(service)}</strong></p>
                 <p class="plan-detail">${plan.detail}</p>
-                <a class="btn btn-primary" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Consultar disponibilidad ↗</a>
+                <a class="btn btn-primary" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Consultar disponibilidad <span class="mobile-link-arrow" aria-hidden="true">↗</span></a>
             `;
             plansContainer.append(card);
         });
-
-        if (service.morePlans) {
-            const contactCard = document.createElement("article");
-            contactCard.className = "plan-card plan-contact-card";
-            const morePlansMessage = `Hola Ruralink, quiero consultar más opciones de velocidad para ${service.name} en ${selectedMunicipality}, ${zoneLabel}.`;
-            const morePlansWhatsappUrl = `https://wa.me/573117747126?text=${encodeURIComponent(morePlansMessage)}`;
-            contactCard.innerHTML = `
-                <span class="plan-contact-icon" aria-hidden="true">＋</span>
-                <p class="plan-contact-eyebrow">MÁS OPCIONES</p>
-                <h3>¿Necesitas más megas?</h3>
-                <p class="plan-contact-description">Pregunta por más planes disponibles para ${selectedMunicipality}.</p>
-                <a class="btn btn-primary" href="${morePlansWhatsappUrl}" target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp ↗</a>
-            `;
-            plansContainer.append(contactCard);
-        }
 
         renderPlanConditions(service);
     }
