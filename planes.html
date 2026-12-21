@@ -44,7 +44,7 @@
                 <div class="plans-heading">
                     <h2>Nuestros planes</h2>
                     <p>Elige el servicio y consulta disponibilidad para tu dirección.</p>
-                    <p class="plans-tax-note"><strong>Ten en cuenta:</strong> los estratos 1, 2 y 3 están exentos de IVA en el servicio de internet.</p>
+                    <p class="plans-tax-note"><strong>Ten en cuenta:</strong> para estratos 4, 5, 6 y personas jurídicas se suma el 19% de IVA a las tarifas publicadas.</p>
                 </div>
 
                 <div class="plan-finder" id="planFinder">
@@ -103,6 +103,7 @@
                         <label><span>PASO 4</span> Planes disponibles</label>
                         <p class="selected-coverage" id="selectedCoverage"></p>
                         <div class="plans-grid" id="plansContainer" aria-live="polite"></div>
+                        <div class="plan-conditions" id="planConditions" aria-live="polite" hidden></div>
                     </div>
 
                     <div class="coverage-pending" id="coveragePending" role="status" hidden>
@@ -124,7 +125,7 @@
                         </div>
                         <label class="stratum-picker" for="stratumSelect">
                             <span>Estrato de tu vivienda</span>
-                            <select id="stratumSelect" aria-describedby="stratumHelp">
+                            <select id="stratumSelect">
                                 <option value="1">Estrato 1</option>
                                 <option value="2">Estrato 2</option>
                                 <option value="3">Estrato 3</option>
@@ -155,7 +156,6 @@
                             <tbody id="comparatorRows"></tbody>
                         </table>
                     </div>
-                    <p class="comparator-disclaimer" id="stratumHelp">Para estratos 1, 2 y 3, Ruralink publica Internet exento de IVA. Para estratos 4, 5 y 6 se muestra una estimación que suma 19% al componente de Internet; en Internet + TV se usa como referencia la tarifa publicada de Internet solo de igual velocidad. Confirma el valor final y la cobertura con Ruralink.</p>
                 </section>
             </div>
         </section>

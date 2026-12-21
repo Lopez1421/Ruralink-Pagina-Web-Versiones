@@ -18,19 +18,25 @@
 
     const prices = {
         urbanInternet: [
-            [500, 39400], [550, 50500], [600, 61700], [650, 79800], [700, 101200]
+            [500, 41400], [550, 53000], [600, 64800], [650, 83800], [700, 106200],
+            [750, 117900], [800, 141100], [850, 176400], [900, 283800]
         ],
         ruralInternet: [
-            [500, 65100], [550, 79800], [600, 93900], [650, 111300], [700, 122800]
+            [500, 68300], [550, 83800], [600, 98600], [650, 116900], [700, 128900],
+            [750, 143300], [850, 176400], [900, 283800]
         ],
-        internetTv: [
-            [500, 81400], [550, 92500], [600, 103700], [650, 121800]
+        urbanInternetTv: [
+            [500, 85400], [550, 97100], [600, 108900], [650, 127900], [700, 148200],
+            [750, 160000], [800, 174200], [850, 198500], [900, 275600]
+        ],
+        ruralInternetTv: [
+            [500, 85400], [550, 97100], [600, 108900], [650, 127900]
         ],
         radio: [
-            [8, 62700], [9, 76700], [11, 90800], [13, 107100]
+            [8, 65800], [9, 80500], [11, 95300], [13, 112500]
         ],
         urbanRadio: [
-            [8, 37800], [9, 48600], [11, 59400]
+            [8, 39700], [9, 51000], [11, 62400]
         ]
     };
 
@@ -55,16 +61,16 @@
             {
                 key: "internet-tv",
                 name: "Internet + TV",
-                description: "Conexión y 107 canales HD.",
+                description: "Internet y más de 100 canales HD y SD, sin repeticiones.",
                 icon: "tv",
-                plans: monthlyPlans(prices.internetTv, "Internet + TV por fibra óptica", "Incluye 107 canales HD", "Fibra óptica")
+                plans: monthlyPlans(prices.urbanInternetTv, "Internet + TV por fibra óptica", "Incluye más de 100 canales HD y SD, sin repeticiones", "Fibra óptica")
             },
             {
                 key: "tv",
                 name: "Solo televisión",
                 description: "Televisión para tu hogar.",
                 icon: "tv",
-                plans: [{ name: "Solo televisión", price: 40000, detail: "Servicio de televisión", technology: "Televisión" }]
+                plans: [{ name: "Solo televisión", price: 42000, detail: "Servicio de televisión", technology: "Televisión" }]
             }
         ],
         rural: [
@@ -79,9 +85,9 @@
             {
                 key: "internet-tv",
                 name: "Internet + TV",
-                description: "Fibra óptica y 107 canales HD.",
+                description: "Fibra óptica y más de 100 canales HD y SD, sin repeticiones.",
                 icon: "tv",
-                plans: monthlyPlans(prices.internetTv, "Internet + TV por fibra óptica", "Incluye 107 canales HD", "Fibra óptica")
+                plans: monthlyPlans(prices.ruralInternetTv, "Internet + TV por fibra óptica", "Incluye más de 100 canales HD y SD, sin repeticiones", "Fibra óptica")
             },
             {
                 key: "radio",
@@ -95,7 +101,7 @@
                 name: "Solo televisión",
                 description: "Televisión para tu hogar.",
                 icon: "tv",
-                plans: [{ name: "Solo televisión", price: 40000, detail: "Servicio de televisión", technology: "Televisión" }]
+                plans: [{ name: "Solo televisión", price: 42000, detail: "Servicio de televisión", technology: "Televisión" }]
             }
         ]
     };
@@ -106,6 +112,7 @@
     const serviceChoices = document.getElementById("serviceChoices");
     const resultsStep = document.getElementById("resultsStep");
     const plansContainer = document.getElementById("plansContainer");
+    const planConditions = document.getElementById("planConditions");
     const selectedCoverage = document.getElementById("selectedCoverage");
     const coveragePending = document.getElementById("coveragePending");
     const coveragePendingTitle = document.getElementById("coveragePendingTitle");
@@ -142,6 +149,7 @@
     let selectedMunicipality = "";
     let selectedZone = "";
     let activeServices = [];
+    let selectedService = null;
 
     function getZoneLabel() {
         if (selectedZone === "urbana") return urbanAndRuralRadioMunicipalities.has(selectedMunicipality) ? "Zona urbana radio" : "Zona urbana";
@@ -150,22 +158,67 @@
         return urbanAndRuralRadioMunicipalities.has(selectedMunicipality) ? "Zona rural radio" : "Zona rural";
     }
 
+    function getInstallationBasePrice(service) {
+        const ruralSelection = selectedZone.startsWith("rural");
+        const isRadio = service.plans.some((plan) => plan.technology === "Radioenlace");
+        const isFiber = service.plans.some((plan) => plan.technology === "Fibra óptica");
+        if (isRadio) return ruralSelection ? 100000 : 50000;
+        if (isFiber && service.key === "internet") return ruralSelection ? 88000 : 50000;
+        if (isFiber && service.key === "internet-tv") return 50000;
+        if (service.key === "tv" && !ruralSelection) return 50000;
+        return null;
+    }
+
+    function getInstallationPriceLabel(service) {
+        const basePrice = getInstallationBasePrice(service);
+        if (basePrice === null) return "Consulta el costo de instalación con Ruralink.";
+        const includesVat = Number(stratumSelect?.value || 1) >= 4;
+        const amount = includesVat ? Math.round(basePrice * 1.19) : basePrice;
+        return `${formatCurrency(amount)} · pago único${includesVat ? " · incluye IVA 19%" : ""}`;
+    }
+
     function getEstimatedStratumPrice(service, plan, stratum) {
         const price = Number(plan.price);
-        if (stratum <= 3 || service.key === "tv") return { price, note: service.key === "tv" ? "Tarifa publicada; IVA por confirmar." : "Exento de IVA en Internet." };
-
-        let taxableInternetPrice = price;
-        if (service.key === "internet-tv") {
-            const internetService = activeServices.find((item) => item.key === "internet");
-            const matchingInternetPlan = internetService?.plans.find((item) => item.speed === plan.speed);
-            if (!matchingInternetPlan) return { price: null, note: "Confirma el precio final con Ruralink." };
-            taxableInternetPrice = Number(matchingInternetPlan.price);
-        }
-
+        if (stratum <= 3) return { price, note: "Tarifa mensual publicada." };
         return {
-            price: Math.round(price + (taxableInternetPrice * 0.19)),
-            note: service.key === "internet-tv" ? "Estimado: IVA sobre Internet; TV a tarifa publicada." : "Estimado con IVA del 19%."
+            price: Math.round(price * 1.19),
+            note: "Incluye IVA del 19% según las condiciones publicadas."
         };
+    }
+
+    function renderPlanConditions(service) {
+        if (!planConditions) return;
+        const installation = getInstallationPriceLabel(service);
+
+        const serviceDetails = service.key === "internet-tv"
+            ? `<article><h4>Televisión incluida</h4><p>Internet fijo ilimitado y más de 100 canales HD y SD, sin repeticiones. La programación puede variar según cobertura. La instalación estándar da hasta 2 conexiones; una adicional cuesta $10.000 durante la instalación (máximo 3 puntos). Se instalan hasta 2 decodificadores; los adicionales los compra el usuario.</p></article>`
+            : service.key === "tv"
+                ? `<article><h4>Servicio de televisión</h4><p>La tarifa mensual publicada es $42.000. Consulta con Ruralink la parrilla vigente y la instalación para televisión sola.</p></article>`
+                : `<article><h4>Tu conexión</h4><p>Internet fijo ilimitado, sin cláusula de permanencia y sujeto a cobertura. La velocidad corresponde al plan que elijas.</p></article>`;
+
+        planConditions.innerHTML = `
+            <details class="plan-conditions-details" open>
+                <summary>Instalación y condiciones de ${service.name.toLowerCase()}</summary>
+                <div class="plan-conditions-grid">
+                    <article>
+                        <h4>Instalación</h4>
+                        <p class="plan-installation-price">${installation}</p>
+                        <p>Servicio sujeto a cobertura y sin cláusula de permanencia. La instalación se paga al técnico después de confirmar cobertura y completar el trabajo. Si la visita determina que no hay cobertura, no tiene costo.</p>
+                    </article>
+                    ${serviceDetails}
+                    <article>
+                        <h4>Requisitos y facturación</h4>
+                        <p>El titular debe presentar cédula o RUT, una factura de servicio público donde aparezca el estrato, correo activo y una toma doble. El contrato lo firma el titular durante la visita.</p>
+                        <p>La factura es electrónica. El pago se realiza del 1 al 16 de cada mes, para el mes en curso o vencido.</p>
+                    </article>
+                    <article>
+                        <h4>Equipos y reconexión</h4>
+                        <p>Los equipos se entregan en comodato y deben devolverse en buen estado al terminar el servicio. El pago tardío genera un cargo de reconexión de $1.466.</p>
+                    </article>
+                </div>
+            </details>
+        `;
+        planConditions.hidden = false;
     }
 
     function renderPlanComparator() {
@@ -186,11 +239,11 @@
             service.plans.forEach((plan) => {
                 const estimate = getEstimatedStratumPrice(service, plan, stratum);
                 const row = document.createElement("tr");
-                const speed = plan.speed ? `${plan.speed} Mbps simétricos` : "Solo televisión";
+                const speed = plan.speed ? `${plan.speed} Mbps` : "Solo televisión";
                 const benefits = plan.speed
                     ? service.key === "internet-tv"
-                        ? "Internet ilimitado · 107 canales HD"
-                        : `${plan.detail} · subida y bajada iguales`
+                        ? "Internet ilimitado · más de 100 canales HD y SD, sin repeticiones"
+                        : plan.detail
                     : "Servicio de televisión para el hogar";
                 const estimateMarkup = estimate.price === null
                     ? `<strong>Consultar</strong><small>${estimate.note}</small>`
@@ -265,6 +318,8 @@
         serviceChoices.innerHTML = "";
         selectedZone = "";
         activeServices = [];
+        selectedService = null;
+        if (planConditions) planConditions.hidden = true;
         renderPlanComparator();
     }
 
@@ -398,6 +453,7 @@
     }
 
     function showPlans(service) {
+        selectedService = service;
         resultsStep.hidden = false;
         plansContainer.innerHTML = "";
         serviceChoices.querySelectorAll(".service-choice").forEach((button) => {
@@ -434,6 +490,7 @@
                 <h3>${plan.name}</h3>
                 ${speedMarkup}
                 <p class="plan-price">${formatCurrency(plan.price)} <small>/ mes</small></p>
+                <p class="plan-installation-line"><span>Instalación</span><strong>${getInstallationPriceLabel(service)}</strong></p>
                 <p class="plan-detail">${plan.detail}</p>
                 <a class="btn btn-primary" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Consultar disponibilidad ↗</a>
             `;
@@ -454,12 +511,17 @@
             `;
             plansContainer.append(contactCard);
         }
+
+        renderPlanConditions(service);
     }
 
     if (municipalitySelect) {
         buildMunicipalityOptions();
         municipalitySelect.addEventListener("change", handleMunicipalityChange);
-        stratumSelect?.addEventListener("change", renderPlanComparator);
+        stratumSelect?.addEventListener("change", () => {
+            renderPlanComparator();
+            if (selectedService) showPlans(selectedService);
+        });
         zoneButtons.forEach((button) => button.addEventListener("click", () => showServiceChoices(button.dataset.zone)));
 
         municipalityTrigger?.addEventListener("click", () => {

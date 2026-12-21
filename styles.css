@@ -1037,7 +1037,22 @@ a {
 .plan-card > p:not(.plan-speed):not(.plan-price) { color: #54758A; font-size: 14px; margin: 5px 0 18px; }
 .plan-price { color: #08283F; font-size: 25px; font-weight: 800; margin-bottom: 7px; }
 .plan-price small { color: #54758A; font-size: 13px; font-weight: 400; }
+.plan-installation-line { display: grid; gap: 3px; width: 100%; margin: 2px 0 12px; padding: 10px 12px; border: 1px solid #D8EDF4; border-radius: 10px; background: #F2FAFD; }
+.plan-installation-line span { color: #668497; font-size: 11px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
+.plan-installation-line strong { color: #087FA5; font-size: 13px; line-height: 1.4; }
 .plan-detail { min-height: 20px; }
+.plan-conditions { margin-top: 20px; }
+.plan-conditions-details { overflow: hidden; border: 1px solid #CBE7F1; border-radius: 14px; background: #F8FCFE; }
+.plan-conditions-details > summary { position: relative; padding: 16px 48px 16px 18px; color: #12364C; font-size: 15px; font-weight: 750; cursor: pointer; list-style: none; }
+.plan-conditions-details > summary::-webkit-details-marker { display: none; }
+.plan-conditions-details > summary::after { position: absolute; right: 18px; color: #0E91C4; content: "+"; font-size: 22px; line-height: 1; }
+.plan-conditions-details[open] > summary::after { content: "−"; }
+.plan-conditions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 14px 14px; }
+.plan-conditions-grid article { padding: 15px; border: 1px solid #DCEBF2; border-radius: 11px; background: #FFFFFF; }
+.plan-conditions-grid h4 { margin: 0 0 8px; color: #087FA5; font-size: 14px; }
+.plan-conditions-grid p { margin: 0 0 8px; color: #54758A; font-size: 13px; line-height: 1.55; }
+.plan-conditions-grid p:last-child { margin-bottom: 0; }
+.plan-installation-price { color: #08283F !important; font-size: 20px !important; font-weight: 800; }
 .btn.btn-primary {
     display: inline-block;
     margin-top: auto;
@@ -1353,6 +1368,7 @@ a {
     .plan-comparator { padding: 22px 17px; }
     .plan-comparator-heading { align-items: stretch; flex-direction: column; }
     .stratum-picker { flex-basis: auto; max-width: 320px; }
+    .plan-conditions-grid { grid-template-columns: 1fr; }
 
     .hero {
         padding: 70px 6%;
@@ -1427,6 +1443,8 @@ a {
     .stratum-picker { max-width: none; }
     .comparator-table { min-width: 780px; }
     .comparator-table th, .comparator-table td { padding: 12px 10px; }
+    .plan-conditions-details > summary { padding: 14px 40px 14px 13px; font-size: 14px; }
+    .plan-conditions-grid { padding: 0 9px 9px; }
     .plan-choice-grid, .plan-zone-choices { grid-template-columns: 1fr; }
     .municipality-options { grid-template-columns: 1fr; }
     .municipality-menu { max-height: 340px; }
